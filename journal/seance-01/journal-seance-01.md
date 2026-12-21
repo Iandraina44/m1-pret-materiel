@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 21:30 | 1 | Complété les trous de liste.html ajouté 3 équipements (Prêté, En panne, Disponible) | Ne savais pas quelles balises mettre autour du h1 et des liens ;  | Recherche  exmple de page pour debutant sur google et copie du contenu en recherchant leur utilite; recherche des balises manquantes et de ce qu'elles font sur google (AI summary) |
-| | 2 | | | |
+| 22:00 | 2 | Complété les trous de formulaire.html (name, type email, type date, type submit), ajouté les 3 nouveaux équipements dans le select | Au départ le fichier ne contenait que le formulaire, sans le squelette de la page (head, header, nav, main, footer), et il manquait `</html>` | Repris le squelette de liste.html et ajout des hauts et bas de page   |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,8 +49,8 @@ Une ligne par étape, remplie pendant le travail.
 > Permet de separer les styles du tableau differents styles 
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
-
-> Réponse :
+>Réponse : id utilise par css , javacript et les lien (#id) pour identifiacation  d'un element meme chose pour html ex `<label for id>` puis dans l'input on met le meme id que dans le label 
+name c'est le nom du champs si on envoi une requette PHP ou autres vers le serveur on la recupere via $_POST["name"]
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
