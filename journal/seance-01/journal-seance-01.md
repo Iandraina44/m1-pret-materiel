@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 21:30 | 1 | Complété les trous de liste.html ajouté 3 équipements (Prêté, En panne, Disponible) | Ne savais pas quelles balises mettre autour du h1 et des liens ;  | Recherche  exmple de page pour debutant sur google et copie du contenu en recherchant leur utilite; recherche des balises manquantes et de ce qu'elles font sur google (AI summary) |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,10 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : Permet a la page de s'afficher comme il faut sur mobile :le téléphone fait comme si l'écran était large, et tout devient petit.
+>
+> `thead` :tete de tableau, `tbody` corps du tableau
+> Permet de separer les styles du tableau differents styles 
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
