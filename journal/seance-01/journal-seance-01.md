@@ -8,7 +8,7 @@
 | **Durée réelle** | 3h |
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `41f992b` |
 
 ---
 
