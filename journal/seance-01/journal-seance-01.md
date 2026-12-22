@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21:30 | 1 | Complété les trous de liste.html ajouté 3 équipements (Prêté, En panne, Disponible) | Ne savais pas quelles balises mettre autour du h1 et des liens ;  | Recherche  exmple de page pour debutant sur google et copie du contenu en recherchant leur utilite; recherche des balises manquantes et de ce qu'elles font sur google (AI summary) |
 | 22:00 | 2 | Complété les trous de formulaire.html (name, type email, type date, type submit), ajouté les 3 nouveaux équipements dans le select | Au départ le fichier ne contenait que le formulaire, sans le squelette de la page (head, header, nav, main, footer), et il manquait `</html>` | Repris le squelette de liste.html et ajout des hauts et bas de page   |
 |22:45 | 3 |ajout des classes bootstrap sur les differents composant html | proleme pour consulter la documentation (prends trop de temps a chercher une element specifique) | demander a l'ia un resume de tt ce qui pourait etre utile par rappor au besoin ex la classe et ce que ca fait puis implementation manuelle sur chaque div selon les besoins  |
-| | 4 | | | |
+| | 4 | Captures des 2 pages à 360, 768 et 1280 px  ; ajout de `table-responsive` dans liste.html | À 360 px le tableau débordait à droite (page de 390 px au lieu de 360) ; essai de `table-responsive` directement sur le `<table>` sans effet | `<div class="table-responsive">` autour du tableau : seul le tableau défile ; capture refaite (avant : liste-360-avant.png, après : liste-360.png) |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -54,7 +54,7 @@ name c'est le nom du champs si on envoi une requette PHP ou autres vers le serve
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : la navigation se replie en dessous de 992 px (point de rupture `lg` de Bootstrap) : à 768 px on voit le bouton ☰, à 1280 px les liens sont affichés. C'est la classe `navbar-expand-lg` sur le `<nav>` qui fixe ce seuil ; avec `navbar-expand-md` elle se replierait seulement en dessous de 768 px.
 
 ---
 
