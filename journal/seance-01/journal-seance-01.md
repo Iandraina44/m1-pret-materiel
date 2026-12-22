@@ -34,10 +34,10 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 21:30 | 1 | Complété les trous de liste.html ajouté 3 équipements (Prêté, En panne, Disponible) | Ne savais pas quelles balises mettre autour du h1 et des liens ;  | Recherche  exmple de page pour debutant sur google et copie du contenu en recherchant leur utilite; recherche des balises manquantes et de ce qu'elles font sur google (AI summary) |
 | 22:00 | 2 | Complété les trous de formulaire.html (name, type email, type date, type submit), ajouté les 3 nouveaux équipements dans le select | Au départ le fichier ne contenait que le formulaire, sans le squelette de la page (head, header, nav, main, footer), et il manquait `</html>` | Repris le squelette de liste.html et ajout des hauts et bas de page   |
-|22:45 | 3 |ajout des classes bootstrap sur les differents composant html | proleme pour consulter la documentation (prends trop de temps a chercher une element specifique) | demander a l'ia un resume de tt ce qui pourait etre utile par rappor au besoin ex la classe et ce que ca fait puis implementation manuelle sur chaque div selon les besoins  |
-| | 4 | Captures des 2 pages à 360, 768 et 1280 px  ; ajout de `table-responsive` dans liste.html | À 360 px le tableau débordait à droite (page de 390 px au lieu de 360) ; essai de `table-responsive` directement sur le `<table>` sans effet | `<div class="table-responsive">` autour du tableau : seul le tableau défile ; capture refaite (avant : liste-360-avant.png, après : liste-360.png) |
-| | 5 | Création de detail.html à partir du squelette de formulaire.html : lien retour, carte (`card`, `card-title`, `card-text`) avec badge d'état et bouton « Emprunter » vers formulaire.html, historique en `list-group` | `<--` dans le texte (erreur au validateur), `mb3` au lieu de `mb-3`, marge sans effet sur un `<a>`, badge qui passait à la ligne sous le titre, `<br>` pour la mise en page | Flèche `&larr;`, lien placé dans un `<p>`, badge mis dans le `<h2>`, `<br>` remplacés par `card-title` / `card-text`, `mt-4` sur le titre de l'historique ; points relevés par la relecture de l'IA |
-| | 6 | | | |
+|21:45 | 3 |ajout des classes bootstrap sur les differents composant html | proleme pour consulter la documentation (prends trop de temps a chercher une element specifique) | demander a l'ia un resume de tt ce qui pourait etre utile par rappor au besoin ex la classe et ce que ca fait puis implementation manuelle sur chaque div selon les besoins  |
+| 22:00| 4 | Captures des 2 pages à 360, 768 et 1280 px  ; ajout de `table-responsive` dans liste.html | À 360 px le tableau débordait à droite (page de 390 px au lieu de 360) ; essai de `table-responsive` directement sur le `<table>` sans effet | `<div class="table-responsive">` autour du tableau : seul le tableau défile ; capture refaite (avant : liste-360-avant.png, après : liste-360.png) |
+| 22:15 | 5 | Création de detail.html à partir du squelette de formulaire.html : lien retour, carte (`card`, `card-title`, `card-text`) avec badge d'état et bouton « Emprunter » vers formulaire.html, historique en `list-group` | `<--` dans le texte (erreur au validateur), `mb3` au lieu de `mb-3`, marge sans effet sur un `<a>`, badge qui passait à la ligne sous le titre, `<br>` pour la mise en page | Flèche `&larr;`, lien placé dans un `<p>`, badge mis dans le `<h2>`, `<br>` remplacés par `card-title` / `card-text`, `mt-4` sur le titre de l'historique ; points relevés par la relecture de l'IA |
+| 22:35| 6 | Ajout bouton mode sombre | faible notion en javacript natifs | regarder un tuto youtube  |
 
 ### Questions posées par le TP
 
@@ -72,17 +72,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : test direct apres copie et demande a la fin de ce que j'ai rate
 - **Apprentissage**  : au lieu de demander a l'ia de coder elle facilite mon travail grace a une documentation plus compacte qui m'evite de perder du temps en fouillant dans la documentation officielle
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
@@ -96,10 +85,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Suiver eun tuto youtube
+- **Résultat**  : le bouton « Thème » bascule entre sombre et clair sur les 3 pages (captures à 1280 px dans `journal/seance-01/captures/`)
+
+  | Liste | Formulaire | Détail |
+  |---|---|---|
+  | ![Liste en mode sombre](captures/liste-sombre.png) | ![Formulaire en mode sombre](captures/formulaire-sombre.png) | ![Détail en mode sombre](captures/detail-sombre.png) |
+- **Limites constatées** : scripr recopie sur chaque page devrait etre mis dans un fichier script.js
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -116,27 +109,32 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> <nav>	 zone avec des liens de navigation.
+> <footer>	le pied de page 
+> <header>	en-tête d'une page 
+> <main>	contenu principal de la page.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> cliquer sur le libele permet de selectionner le champ
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> a 500 px:occupe 100% de la largeur
+> 900 px occupe 50% de l'ecran
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container fluide prend 100% de la la argeur de l'ecran alors que container prend sune largeur limitee
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> ca depends de qu'est ce qui est charge en dernier style.css ou bootstrap le dernier est prioritaire sauf si on  met !importnat
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> interet: gain de temps:pas beslin de definir chaque style car il y ades cpmposants deja defini ; responsive:adaptation facile selon les appareils
+> incovenient:plus difficile apersonaliser; apprentissage plus long 
 
 ---
 
