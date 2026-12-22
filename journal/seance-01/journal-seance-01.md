@@ -4,8 +4,8 @@
 |---|---|
 | **Numéro ETU** | ETU002453 |
 | **Nom et prénom** | RABARISOA RANAIVO Iandraina ARivonjy |
-| **Date** | 21-12-2026 |
-| **Durée réelle** |  |
+| **Date** | 21-12-2026 et 22-12-2026|
+| **Durée réelle** | 3h |
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
@@ -79,7 +79,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Sur mobile, les liens de la navbar ont disparu et rien ne permet de les afficher | Le `div collapse` cache les liens sous `lg`, mais il manquait le bouton qui les ouvre | Ajout du `<button class="navbar-toggler">` avec `data-bs-target` qui pointe vers l'`id` du `div collapse` | Tester la page en fenêtre étroite dès qu'on copie un exemple de la doc |
+| `<button>` placé dans un `<a>` pour le lien « Voir » | Le HTML interdit un élément cliquable dans un autre (erreur au validateur) | Suppression du `<button>`, classes `btn btn-outline-primary btn-sm` mises directement sur le `<a>` | Un lien qui doit ressembler à un bouton reste un `<a>` avec la classe `btn` |
+| Le tableau dépasse à droite à 360 px (page de 390 px) | Un `<table>` s'élargit pour contenir ses colonnes et ne peut pas défiler ; `table-responsive` mis sur le `<table>` n'a aucun effet | `<div class="table-responsive">` autour du `<table>` : seul le tableau défile | Tester chaque page à 360 px et envelopper les tableaux dans `table-responsive` |
+| `<--` dans le texte de detail.html | Le `<` est lu comme le début d'une balise (erreur au validateur) | Remplacé par l'entité `&larr;` (←) | Écrire `&lt;` ou la vraie flèche au lieu de `<` dans le texte, et passer le validateur |
 
 ---
 
@@ -140,29 +143,29 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : structure d'une page html avec css bootstrap (lohiqe container card card body ect )
+- **Une notion encore floue** : faire coexister le css et bootstarp et le snotion de css
+- **Une ligne de code que je ne saurais pas expliquer**  : lignes du navbar  <button class="navbar-toggler" ... data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="..." aria-expanded="false" aria-label="..."> juste copie sur le site officiel bootsatrap
+- **Part du travail assistée par l'IA**  : 20%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | x |
+| Formulaire HTML | ☐ | ☐ | ☐ | x |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | x | ☐ |
+| Grille Bootstrap | ☐ | ☐ | x | ☐ |
+| Tests responsive | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
