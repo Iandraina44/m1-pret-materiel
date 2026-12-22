@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 21:30 | 1 | Complété les trous de liste.html ajouté 3 équipements (Prêté, En panne, Disponible) | Ne savais pas quelles balises mettre autour du h1 et des liens ;  | Recherche  exmple de page pour debutant sur google et copie du contenu en recherchant leur utilite; recherche des balises manquantes et de ce qu'elles font sur google (AI summary) |
 | 22:00 | 2 | Complété les trous de formulaire.html (name, type email, type date, type submit), ajouté les 3 nouveaux équipements dans le select | Au départ le fichier ne contenait que le formulaire, sans le squelette de la page (head, header, nav, main, footer), et il manquait `</html>` | Repris le squelette de liste.html et ajout des hauts et bas de page   |
-| | 3 | | | |
+|22:45 | 3 |ajout des classes bootstrap sur les differents composant html | proleme pour consulter la documentation (prends trop de temps a chercher une element specifique) | demander a l'ia un resume de tt ce qui pourait etre utile par rappor au besoin ex la classe et ce que ca fait puis implementation manuelle sur chaque div selon les besoins  |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -64,13 +64,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt**  25min
+- **Prompt envoyé** : analyse le code et par rapport au besoin redige moi un document base sur la documentation officie de bootstrap sur ce que fait chaque classe 
+- **Réponse retenue**  docs avec tt les classe necessair ex btn-primary ect 
+- **Réponse rejetée ou modifiée**, avec la raison : aucune
+- **Vérification effectuée** : test direct apres copie et demande a la fin de ce que j'ai rate
+- **Apprentissage**  : au lieu de demander a l'ia de coder elle facilite mon travail grace a une documentation plus compacte qui m'evite de perder du temps en fouillant dans la documentation officielle
 
 ### Échange n° 2
 
