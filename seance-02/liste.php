@@ -1,3 +1,9 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -40,22 +46,24 @@
           </tr>
         </thead>
         <tbody>
+          <?php if (empty($equipements)): ?>
+            <tr>
+              <td colspan="4">Aucun équipement disponible.</td>
+            </tr>
+          <?php endif; ?>
+          <?php foreach ($equipements as $eq): ?>
+          <?php $couleur = match ($eq['etat']) {
+                'Disponible' => 'success',
+                'Prêté' => 'warning',
+                'En panne' => 'danger'
+            }; ?>
           <tr>
-            <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
+            <td><?= e($eq['reference']) ?></td>
+            <td><?= e($eq['designation']) ?></td>
+            <td><span class="badge text-bg-<?= $couleur ?>"><?= e($eq['etat']) ?></span></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
           </tr>
-          <tr>
-            <td>SB-001</td><td>Subwoofer</td><td><span class="badge text-bg-warning">Prêté</span></td>
-            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
-          <tr>
-            <td>SO-001</td><td>Sonorisation</td><td><span class="badge text-bg-danger">En panne</span></td>
-            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
-          <tr>
-            <td>EP-002</td><td>Écran Plat</td><td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
+          <?php endforeach; ?>
         </tbody>
       </table>
     </div>

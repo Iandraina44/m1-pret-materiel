@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | x | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | x | ☐ |
+| Requêtes préparées | ☐ | ☐ | x | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | x | ☐ |
+| Échappement et failles XSS | x | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| | 1 | Complété les trous de `schema.sql`, `inc/db.php` et `init.php` , puis création de la base avec `php init.php` : 4 équipements | Dans `init.php`, utilisé `fetch()` pour lire le résultat du `COUNT(*)` : cette méthode renvoie un tableau, pas un nombre | Remplacé par `fetchColumn()`, qui renvoie une seule valeur |
+| | 2 | Dans `liste.php`, remplacé le tableau écrit à la main par une boucle `foreach` sur les équipements de la base , ajouté la pastille de couleur selon l'état et le message quand la liste est vide | Page lancée avant d'avoir rempli les trous : erreur fatale à la ligne 5. Pas compris au début à quoi servait `match` pour la pastille | Rempli `query()` et `fetchAll()` ; explication de `match` par l'IA : il traduit l'état en couleur Bootstrap (`Disponible` donne `success`) |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -43,11 +43,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : les deux lancements affichent la même chose (`Base créée : 4 équipements`). La première fois, le fichier `pret.sqlite` est créé. La seconde fois, les `DROP TABLE IF EXISTS` suppriment les tables et le script les recrée : on revient aux données de départ, et un prêt ajouté entre les deux serait perdu. Sans les `DROP TABLE`, le second lancement échouerait car les tables existent déjà.
+>
+> `PDO::ERRMODE_EXCEPTION` : si une requête SQL échoue, PDO lance une exception.
+>
+> Le fichier `.sqlite` n'est pas versionné car il est généré : on peut le recréer avec `php init.php` à partir de `schema.sql`. C'est aussi un fichier binaire qui change à chaque prêt, et il contient des données (noms, e-mails) qui n'ont rien à faire dans un dépôt public.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : aucune différence de résultat, `<?= ... ?>` est le raccourci de `<?php echo ... ?>`. Il est plus court et plus lisible quand on affiche une valeur au milieu du HTML.
+>
+> `(int)` force la valeur à être un nombre entier. On est sûr que le lien contient seulement un nombre (`detail.php?id=4`) : un texte qui n'est pas un nombre deviendrait 0. C'est pour ça qu'on n'a pas besoin de `e()` ici.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -130,7 +136,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `PHP Fatal error: Uncaught Error: Call to undefined method PDO::___() in seance-02\liste.php:5` | Le trou `___` n'était pas rempli, PHP l'a pris pour un nom de méthode | Remplacé par `query()` et `fetchAll()` | Remplir tous les trous avant de lancer la page, et lire le fichier et la ligne donnés à la fin du message |
 
 ---
 
