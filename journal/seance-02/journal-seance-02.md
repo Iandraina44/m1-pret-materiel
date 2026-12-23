@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | | 3 | `formulaire.php` : équipements disponibles lus dans la base et présélection par l'URL, validation côté serveur avec toutes les erreurs affichées et la saisie conservée, puis enregistrement du prêt et passage à « Prêté » dans une transaction, et redirection vers la liste | Valeur de l'URL collée directement dans une requête SQL (injection possible) ; `die()` à la première erreur, qui effaçait la saisie ; mauvais nom de colonne dans l'`INSERT` | Requête supprimée et `(int)` sur la valeur de l'URL ; tableau `$erreurs` affiché dans une alerte ; colonne corrigée en `date_retour_prevue`. |
 | | 4 | `detail.php` : équipement et historique des prêts lus dans la base avec des requêtes préparées, bouton « Emprunter » seulement si l'équipement est disponible (formulaire présélectionné), redirection de `formulaire.php` vers la page de l'équipement après un prêt | `detail.php?id=99` faisait planter la page (`match` sur un équipement qui n'existe pas) ; ensuite le message s'affichait mais avec le code 200 ; un prêt non rendu affichait une date vide | Test `if (!$equipement)` dans la page et `http_response_code(404)` en haut du fichier ; affichage « rendu le » ou « en cours, retour prévu le » selon `date_retour_effective`.|
 | | 5 | Créé `inc/header.php` et `inc/footer.php`, utilisés par les 4 pages ; titre et lien actif réglés par les variables `$titre` et `$page` ; ajouté une page d'accueil dans `index.php` | Comment le header peut savoir quelle page est active  | Les variables sont créées avant le `require`, donc le header les voit ; `require` affiche déjà le HTML du fichier. `liste.php` modifiée par moi ; `header.php`, `footer.php`, `index.php`  |
-| | 6 | | | |
+| | 6 | Ajouté une recherche par désignation dans `liste.php` (GET) ; testé l'injection SQL et la faille XSS sur une copie locale, puis comparé avec la version corrigée | Avec une concaténation, une simple apostrophe (`l'écran`) suffit à faire planter la page (erreur 500) | Requête préparée avec `LIKE ?` pour la recherche, `e()` gardé sur le nom de l'emprunteur. |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -71,7 +71,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, elle protège seulement la base : la valeur reste une donnée et ne peut pas modifier la requête SQL. Elle n'empêche pas d'enregistrer `<script>...` comme nom, et ce texte devient dangereux quand on l'affiche dans la page.
+>
+> Elles ne sont pas interchangeables : la requête préparée sert quand on envoie une valeur à la base, `e()` sert quand on affiche un texte dans le HTML. Il faut les deux.
 
 ---
 
@@ -92,19 +94,28 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : `Caméra` affiche une seule ligne, CA-007.
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+  - Requête : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - Résultat : les 4 équipements s'affichent, alors qu'aucun ne contient ce texte.
+  - Explication : l'apostrophe saisie ferme le texte SQL, donc la suite est lue comme du code. Ici c'est `LIKE '%'` qui accepte toutes les lignes ; `'1'='1%'` est faux à cause du `%` ajouté à la fin. Avec `xyz' OR 1=1 --`, c'est bien le `OR` ajouté qui affiche tout : `--` met la fin de la requête en commentaire.
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+
+  ```php
+  $requete = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
+  $requete->execute(['%' . $q . '%']);
+  ```
+
+- **Résultat après correction** : la même recherche affiche « Aucun équipement trouvé. » car le texte est cherché tel quel. `Caméra` affiche toujours CA-007 et `l'écran` ne fait plus planter la page.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : une fenêtre « XSS » s'ouvre au chargement de `detail.php?id=3`.
+- **Explication** : le nom est envoyé tel quel dans le HTML, donc le navigateur le prend pour une vraie balise et exécute le script. Le script est dans la base, donc il s'exécute chez tous ceux qui ouvrent la page.
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?>`. Plus de fenêtre, le nom s'affiche comme du texte : `<` est envoyé sous la forme `&lt;`.
 
 ---
 
