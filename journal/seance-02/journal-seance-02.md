@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002453 |
 | **Nom et prénom** | RABARISOA RANAIVO Iandraina ARivonjy |
 | **Date** | |
-| **Durée réelle** | |
+| **Durée réelle** |2h20|
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
@@ -31,13 +31,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Complété les trous de `schema.sql`, `inc/db.php` et `init.php` , puis création de la base avec `php init.php` : 4 équipements | Dans `init.php`, utilisé `fetch()` pour lire le résultat du `COUNT(*)` : cette méthode renvoie un tableau, pas un nombre | Remplacé par `fetchColumn()`, qui renvoie une seule valeur |
-| | 2 | Dans `liste.php`, remplacé le tableau écrit à la main par une boucle `foreach` sur les équipements de la base , ajouté la pastille de couleur selon l'état et le message quand la liste est vide | Page lancée avant d'avoir rempli les trous : erreur fatale à la ligne 5. Pas compris au début à quoi servait `match` pour la pastille | Rempli `query()` et `fetchAll()` ; explication de `match` par l'IA : il traduit l'état en couleur Bootstrap (`Disponible` donne `success`) |
-| | 3 | `formulaire.php` : équipements disponibles lus dans la base et présélection par l'URL, validation côté serveur avec toutes les erreurs affichées et la saisie conservée, puis enregistrement du prêt et passage à « Prêté » dans une transaction, et redirection vers la liste | Valeur de l'URL collée directement dans une requête SQL (injection possible) ; `die()` à la première erreur, qui effaçait la saisie ; mauvais nom de colonne dans l'`INSERT` | Requête supprimée et `(int)` sur la valeur de l'URL ; tableau `$erreurs` affiché dans une alerte ; colonne corrigée en `date_retour_prevue`. |
-| | 4 | `detail.php` : équipement et historique des prêts lus dans la base avec des requêtes préparées, bouton « Emprunter » seulement si l'équipement est disponible (formulaire présélectionné), redirection de `formulaire.php` vers la page de l'équipement après un prêt | `detail.php?id=99` faisait planter la page (`match` sur un équipement qui n'existe pas) ; ensuite le message s'affichait mais avec le code 200 ; un prêt non rendu affichait une date vide | Test `if (!$equipement)` dans la page et `http_response_code(404)` en haut du fichier ; affichage « rendu le » ou « en cours, retour prévu le » selon `date_retour_effective`.|
-| | 5 | Créé `inc/header.php` et `inc/footer.php`, utilisés par les 4 pages ; titre et lien actif réglés par les variables `$titre` et `$page` ; ajouté une page d'accueil dans `index.php` | Comment le header peut savoir quelle page est active  | Les variables sont créées avant le `require`, donc le header les voit ; `require` affiche déjà le HTML du fichier. `liste.php` modifiée par moi ; `header.php`, `footer.php`, `index.php`  |
-| | 6 | Ajouté une recherche par désignation dans `liste.php` (GET) ; testé l'injection SQL et la faille XSS sur une copie locale, puis comparé avec la version corrigée | Avec une concaténation, une simple apostrophe (`l'écran`) suffit à faire planter la page (erreur 500) | Requête préparée avec `LIKE ?` pour la recherche, `e()` gardé sur le nom de l'emprunteur. |
-| | 7 | | | |
+| 16:23 - 16:32 | 1 | Complété les trous de `schema.sql`, `inc/db.php` et `init.php` , puis création de la base avec `php init.php` : 4 équipements | Dans `init.php`, utilisé `fetch()` pour lire le résultat du `COUNT(*)` : cette méthode renvoie un tableau, pas un nombre | Remplacé par `fetchColumn()`, qui renvoie une seule valeur |
+| 16:33 - 17:37 | 2 | Dans `liste.php`, remplacé le tableau écrit à la main par une boucle `foreach` sur les équipements de la base , ajouté la pastille de couleur selon l'état et le message quand la liste est vide | Page lancée avant d'avoir rempli les trous : erreur fatale à la ligne 5. Pas compris au début à quoi servait `match` pour la pastille | Rempli `query()` et `fetchAll()` ; explication de `match` par l'IA : il traduit l'état en couleur Bootstrap (`Disponible` donne `success`) |
+| 17:37 - 18:39 | 3 | `formulaire.php` : équipements disponibles lus dans la base et présélection par l'URL, validation côté serveur avec toutes les erreurs affichées et la saisie conservée, puis enregistrement du prêt et passage à « Prêté » dans une transaction, et redirection vers la liste | Valeur de l'URL collée directement dans une requête SQL (injection possible) ; `die()` à la première erreur, qui effaçait la saisie ; mauvais nom de colonne dans l'`INSERT` | Requête supprimée et `(int)` sur la valeur de l'URL ; tableau `$erreurs` affiché dans une alerte ; colonne corrigée en `date_retour_prevue`. |
+| 18:41 - 19:02 | 4 | `detail.php` : équipement et historique des prêts lus dans la base avec des requêtes préparées, bouton « Emprunter » seulement si l'équipement est disponible (formulaire présélectionné), redirection de `formulaire.php` vers la page de l'équipement après un prêt | `detail.php?id=99` faisait planter la page (`match` sur un équipement qui n'existe pas) ; ensuite le message s'affichait mais avec le code 200 ; un prêt non rendu affichait une date vide | Test `if (!$equipement)` dans la page et `http_response_code(404)` en haut du fichier ; affichage « rendu le » ou « en cours, retour prévu le » selon `date_retour_effective`.|
+| 19:02 - 19:33 | 5 | Créé `inc/header.php` et `inc/footer.php`, utilisés par les 4 pages ; titre et lien actif réglés par les variables `$titre` et `$page` ; ajouté une page d'accueil dans `index.php` | Comment le header peut savoir quelle page est active  | Les variables sont créées avant le `require`, donc le header les voit ; `require` affiche déjà le HTML du fichier. `liste.php` modifiée par moi ; `header.php`, `footer.php`, `index.php`  |
+| 19:33 - 19:38 | 6 | Ajouté une recherche par désignation dans `liste.php` (GET) ; testé l'injection SQL et la faille XSS sur une copie locale, puis comparé avec la version corrigée | Avec une concaténation, une simple apostrophe (`l'écran`) suffit à faire planter la page (erreur 500) | Requête préparée avec `LIKE ?` pour la recherche, `e()` gardé sur le nom de l'emprunteur. |
+| 19:39 - 19:42 | 7 | Défi D : tableau de bord dans `index.php`, nombre d'équipements par état avec une seule requête `GROUP BY` | `GROUP BY` ne renvoie pas les états qui n'ont aucun équipement, donc leur carte disparaîtrait | Boucle sur la liste des 3 états, avec `?? 0` quand l'état n'est pas dans le résultat. |
 
 ### Questions posées par le TP
 
@@ -125,25 +125,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : partie 7 (défi D, tableau de bord), niveau 3
 - **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
+- **Prompt envoyé** : « Pourquoi ne pas résoudre ça grâce au SQL au lieu de boucler : `SELECT DISTINCT`, puis `LEFT JOIN` avec le `GROUP BY`, et `COALESCE` si ça n'existe pas ? »
+- **Réponse retenue** (résumé) : `DISTINCT` lit les états dans la table `equipements` : si aucun équipement n'est en panne, « En panne » n'y est pas, et le `LEFT JOIN` ne peut pas le retrouver. J'ai gardé la première version, écrite par l'IA : une seule requête `GROUP BY`, et `?? 0` pour les états absents.
+- **Réponse rejetée ou modifiée**, avec la raison : la version tout en SQL, avec la liste des états écrite dans la requête (`WITH ... VALUES`). Elle marche, mais les états seraient écrits deux fois, car la page en a déjà besoin pour les couleurs.
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : les deux requêtes ont été testées par l'IA sur une copie de la base, sans équipement en panne : avec `DISTINCT`, « En panne » manque ; avec la liste des états, il affiche 0.
 - **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
@@ -161,10 +149,13 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D, tableau de bord.
+- **Démarche suivie** : une seule requête, `SELECT etat, COUNT(*) FROM equipements GROUP BY etat`, regroupe les équipements par état et les compte. `PDO::FETCH_KEY_PAIR` range le résultat sous la forme état => nombre. La page parcourt ensuite les 3 états et affiche une carte pour chacun, avec les mêmes couleurs que dans la liste. Compter dans la base évite de charger tous les équipements en PHP. Code écrit avec l'IA.
+- **Résultat** (captures dans `journal/seance-02/captures/`) : avec les données de départ : 2 disponibles, 1 prêté, 1 en panne. Testé aussi sans équipement en panne et avec une base vide : la carte affiche 0.
+
+  ![Tableau de bord](captures/tableau-de-bord.png)
+
+- **Limites constatées** : les 3 états et leurs couleurs sont écrits dans `index.php`, et aussi dans `liste.php` et `detail.php`. Si on ajoute un état, il faut modifier les 3 pages et `schema.sql`.
 
 ---
 
@@ -172,59 +163,61 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+>  GET :  récupére des données 
+>  POST : envoye des données (creation) 
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> eviter les injection sql ex pour un login si concatenantion l'utilisateur peut ecrire dans user admin'--  et il aura acces a l'admin
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> empeche d'injecter du code maveillant sur la page web ex(script javascript)
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> pour eviter la ressoumission du formulaire si on clique sur f5 et les donneees sont reenvoyee
 
 **5. Différence entre `include` et `require`**
 
-> 
+> si on utilise require la ressource ne se cahareg epas is elle ne trouve pas ce dont elle a besoin contrairement a include
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> logique metier et affichage dna sun seul fichier 
+> repetition de include header et footer au lieu de ca on pourrait gerer sur uen page pour afficher le contenu au milieu selon quel contenu est demande
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : faille Xss 
 - **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :index.php, 6	fetchAll(PDO::FETCH_KEY_PAIR)	
+- **Part du travail assistée par l'IA** (estimation en %) : 25%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. 
-  2. 
-  3. 
+  1. on doit metre include header et footer sur chaque page
+  2. code mal organise (dans un fichier on ala logique metier et la gestion du frontend)
+  3. code eparpille (si jamais le no d'une tale change alors on edite beaucoup plus de fichier par rapport a un framework )
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | x | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | x |
+| Requêtes préparées | ☐ | ☐ | ☐ | x |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | x |
+| Échappement et failles XSS | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
