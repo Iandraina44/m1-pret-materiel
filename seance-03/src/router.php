@@ -4,7 +4,7 @@ function repartir(string $methode, string $chemin, array $routes): void
     $chemin_connu = false;
 
     foreach ($routes as [$methode_route, $motif, $action]) {
-        if (___($motif, $chemin, $trouve) !== 1) {
+        if (preg_match($motif, $chemin, $trouve) !== 1) {
             continue;
         }
         $chemin_connu = true;
@@ -14,12 +14,12 @@ function repartir(string $methode, string $chemin, array $routes): void
         }
 
         array_shift($trouve);
-        $action(...array_map('___', $trouve));
+        $action(...array_map('intval', $trouve));
         return;
     }
 
     if ($chemin_connu) {
-        erreur(___, 'Méthode non autorisée pour cette adresse.');
+        erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
-    erreur(___, 'Page introuvable.');
+    erreur(404, 'Page introuvable.');
 }

@@ -8,3 +8,9 @@ function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
+function erreur(int $code, string $message): never
+{
+    http_response_code($code);
+    echo $code . ' : ' . $message;
+    exit;
+}
