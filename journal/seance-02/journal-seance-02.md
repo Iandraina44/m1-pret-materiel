@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | | 1 | Complété les trous de `schema.sql`, `inc/db.php` et `init.php` , puis création de la base avec `php init.php` : 4 équipements | Dans `init.php`, utilisé `fetch()` pour lire le résultat du `COUNT(*)` : cette méthode renvoie un tableau, pas un nombre | Remplacé par `fetchColumn()`, qui renvoie une seule valeur |
 | | 2 | Dans `liste.php`, remplacé le tableau écrit à la main par une boucle `foreach` sur les équipements de la base , ajouté la pastille de couleur selon l'état et le message quand la liste est vide | Page lancée avant d'avoir rempli les trous : erreur fatale à la ligne 5. Pas compris au début à quoi servait `match` pour la pastille | Rempli `query()` et `fetchAll()` ; explication de `match` par l'IA : il traduit l'état en couleur Bootstrap (`Disponible` donne `success`) |
-| | 3 | | | |
+| | 3 | `formulaire.php` : équipements disponibles lus dans la base et présélection par l'URL, validation côté serveur avec toutes les erreurs affichées et la saisie conservée, puis enregistrement du prêt et passage à « Prêté » dans une transaction, et redirection vers la liste | Valeur de l'URL collée directement dans une requête SQL (injection possible) ; `die()` à la première erreur, qui effaçait la saisie ; mauvais nom de colonne dans l'`INSERT` | Requête supprimée et `(int)` sur la valeur de l'URL ; tableau `$erreurs` affiché dans une alerte ; colonne corrigée en `date_retour_prevue`. |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,7 +57,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : après la redirection, le navigateur est sur `liste.php` (requête GET). F5 recharge donc seulement la liste et rien n'est renvoyé.
+>
+> Sans redirection, la dernière requête serait le POST : le navigateur proposerait de renvoyer le formulaire. Dans notre cas le second envoi serait refusé car l'équipement est déjà « Prêté », mais sans cette vérification le prêt serait enregistré deux fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -73,12 +75,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | 5 erreurs affichées ensemble : nom, e-mail, date de sortie, date de retour, équipement | Oui |
+| E-mail invalide | Avec `abc` : « L'adresse e-mail n'est pas valide. », les valeurs saisies restent dans le formulaire | Oui |
+| Retour antérieur à la sortie | Sortie le 20/12 et retour le 10/12 : « Le retour prévu ne peut pas être avant la sortie. » | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Prêt ajouté dans `prets`, VP-001 passe à « Prêté », redirection vers `liste.php` | Oui |
+| Actualisation (F5) après enregistrement | Avec redirection : on est sur `liste.php`, F5 renvoie seulement `GET /liste.php`, un seul prêt enregistré. Sans redirection  : F5 renvoie `POST /formulaire.php`, refusé avec « Cet équipement n'est pas disponible. » | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Avec la valeur `2` (PC-014, déjà prêté) : « Cet équipement n'est pas disponible. », rien n'est enregistré | Oui |
 
 ---
 
@@ -137,6 +139,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | `PHP Fatal error: Uncaught Error: Call to undefined method PDO::___() in seance-02\liste.php:5` | Le trou `___` n'était pas rempli, PHP l'a pris pour un nom de méthode | Remplacé par `query()` et `fetchAll()` | Remplir tous les trous avant de lancer la page, et lire le fichier et la ligne donnés à la fin du message |
+| Pas de message : injection SQL possible, `"SELECT * FROM equipements WHERE id = $equipement_selectionne_id"` (formulaire.php, ligne 7) | La valeur de `$_GET` était collée dans la requête sans contrôle | Requête supprimée, valeur convertie avec `(int)` | Ne jamais mettre une valeur de l'utilisateur dans une chaîne SQL, utiliser une requête préparée |
+| Colonne inexistante `date_retour` dans l'`INSERT` (formulaire.php, ligne 48), vue à la relecture avant exécution | Confusion entre le `name` du champ (`date_retour`) et la colonne de la table (`date_retour_prevue`) | Remplacé par `date_retour_prevue` | Vérifier les noms de colonnes dans `schema.sql` |
 
 ---
 
