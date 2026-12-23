@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | | 2 | Dans `liste.php`, remplacé le tableau écrit à la main par une boucle `foreach` sur les équipements de la base , ajouté la pastille de couleur selon l'état et le message quand la liste est vide | Page lancée avant d'avoir rempli les trous : erreur fatale à la ligne 5. Pas compris au début à quoi servait `match` pour la pastille | Rempli `query()` et `fetchAll()` ; explication de `match` par l'IA : il traduit l'état en couleur Bootstrap (`Disponible` donne `success`) |
 | | 3 | `formulaire.php` : équipements disponibles lus dans la base et présélection par l'URL, validation côté serveur avec toutes les erreurs affichées et la saisie conservée, puis enregistrement du prêt et passage à « Prêté » dans une transaction, et redirection vers la liste | Valeur de l'URL collée directement dans une requête SQL (injection possible) ; `die()` à la première erreur, qui effaçait la saisie ; mauvais nom de colonne dans l'`INSERT` | Requête supprimée et `(int)` sur la valeur de l'URL ; tableau `$erreurs` affiché dans une alerte ; colonne corrigée en `date_retour_prevue`. |
 | | 4 | `detail.php` : équipement et historique des prêts lus dans la base avec des requêtes préparées, bouton « Emprunter » seulement si l'équipement est disponible (formulaire présélectionné), redirection de `formulaire.php` vers la page de l'équipement après un prêt | `detail.php?id=99` faisait planter la page (`match` sur un équipement qui n'existe pas) ; ensuite le message s'affichait mais avec le code 200 ; un prêt non rendu affichait une date vide | Test `if (!$equipement)` dans la page et `http_response_code(404)` en haut du fichier ; affichage « rendu le » ou « en cours, retour prévu le » selon `date_retour_effective`.|
-| | 5 | | | |
+| | 5 | Créé `inc/header.php` et `inc/footer.php`, utilisés par les 4 pages ; titre et lien actif réglés par les variables `$titre` et `$page` ; ajouté une page d'accueil dans `index.php` | Comment le header peut savoir quelle page est active  | Les variables sont créées avant le `require`, donc le header les voit ; `require` affiche déjà le HTML du fichier. `liste.php` modifiée par moi ; `header.php`, `footer.php`, `index.php`  |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -63,7 +63,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : avec require la page ne se charge pas si on ne trouve pas la ressource, alors qu'avec `include` il y a juste un avertissement et la page continue.
+>
+> 42 lignes étaient identiques dans `liste.php`, `formulaire.php` et `detail.php` (27 en haut de page, 15 en bas), sans compter les lignes vides.
+>
+> C'est fragile car `header.php` utilise `$titre` et `$page` sans que rien ne le dise : si une page oublie de les créer, ou les crée après le `require`, le titre ou le lien actif est faux. Une variable du même nom dans le fichier inclus peut aussi écraser celle de la page. Il faut aussi charger `db.php` avant, car le header utilise `e()`.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
