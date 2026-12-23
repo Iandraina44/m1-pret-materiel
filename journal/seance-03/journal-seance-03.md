@@ -19,13 +19,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | x | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | x | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | x | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | x | ☐ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | x | ☐ | ☐ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
+
+1. On doit mettre `include` header et footer sur chaque page.
+2. Code mal organisé : dans un même fichier, on a la logique métier et la gestion du frontend.
+3. Code éparpillé : si jamais le nom d'une table change, on édite beaucoup plus de fichiers par rapport à un framework.
 
 ---
 
