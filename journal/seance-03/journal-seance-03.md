@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| | 1 | Affiché la méthode, l'URI et le chemin dans `public/index.php` ; complété `chemin_courant()` dans `src/helpers.php` et déplacé `e()` ; créé `src/config.php` (3 constantes) et `src/db.php` (connexion ouverte une seule fois) | Constantes écrites sans `const`, donc erreur de syntaxe ; `RACINE` mise à `/` au lieu du dossier du projet ; condition inversée dans `connecter()` (`!== null`) ; confusion entre `inc/db.php` et `src/db.php` | `const` pour les valeurs simples, `define()` avec `dirname(__DIR__)` pour `RACINE` ; `static $pdo = null` et `=== null` : le 2e appel renvoie la même connexion. |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,7 +48,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : avant `rtrim`, `/equipements` et `/equipements/` sont deux chemins différents : le second ne correspondrait pas à la route `/equipements` et donnerait une erreur 404. Après `rtrim`, la barre finale est enlevée et les deux donnent `/equipements`.
+>
+> Avec `public/` comme racine, le navigateur ne peut accéder qu'aux fichiers de ce dossier. Si la racine était `seance-03/`, on pourrait ouvrir directement `/src/db.php` ou télécharger la base avec `/data/pret.sqlite`.
+>
+> Observation des 4 adresses (`/`, `/equipements`, `/equipements/3?q=cam`, `/n-importe-quoi`) : l'URI et le chemin changent à chaque fois. La méthode reste `GET`. La requête est vide sauf pour `/equipements/3?q=cam`, où elle vaut `q=cam` : l'URI contient ce paramètre, mais pas le chemin. `index.php` répond à toutes les adresses, même à `/n-importe-quoi`.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
