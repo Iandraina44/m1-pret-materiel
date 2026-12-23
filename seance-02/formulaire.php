@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute(['Prêté', $equipement_selectionne_id]);
 
         $pdo->commit();
-        header('Location: liste.php');
+        header('Location: detail.php?id=' . $equipement_selectionne_id);
         exit;
     }
 }
