@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** | ETU002453 |
 | **Nom et prénom** | RABARISOA RANAIVO Iandraina ARivonjy |
-| **Date** | |
+| **Date** | 23/12/2026 |
 | **Durée réelle** |2h20|
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `9fdfe27` |
 | **Système et version de PHP** | Windows 11 Pro, PHP 8.3.13 (extension `pdo_sqlite` activée) |
 
 ---
