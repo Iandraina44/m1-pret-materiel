@@ -44,7 +44,7 @@ Les trois :
 | 28/12, 18:23 - 19:52 | 3 | Écrit `Request`, `Controller` et `Router` dans `app/Core/`, la table `config/routes.php`, le modèle `Pret` et les 3 contrôleurs ; déplacé les vues dans `app/Views/` ; `init.php` utilise `Database::connexion()` ; supprimé `src/` et `templates/` ; retesté les pages, un prêt, un retour et les codes 404, 405 et 409 | Réorganisation des dossiers : les vues ont changé de place, donc les chemins de `vue()` n'étaient plus bons ; `layout.php` avait besoin de `chemin_courant()`, qui n'avait pas été repris dans `app/helpers.php` ; `init.php` dépendait encore de `src/`, donc impossible de supprimer ce dossier tout de suite | Chemins changés vers `app/Views/` ; `chemin_courant()` ajouté dans `app/helpers.php` ; `init.php` passé sur `config/config.php`, le chargeur automatique et `Database::connexion()`, puis `src/` et `templates/` supprimés à la fin |
 | 28/12, 19:58 - 20:10 | 4 | Écrit `tests/modeles.php` : fonction `verifier()` et 8 vérifications sur `Equipement` et `Pret`, avec une base de test créée dans `data/` puis supprimée | Configuration : `DB_FILE` était définie deux fois, par le test et par `config/config.php` ; Windows refuse de supprimer la base de test tant que la connexion est ouverte | `defined('DB_FILE') \|\| define(...)` : la configuration garde la base du test si elle existe déjà ;  ajouté `Database::fermer()` avant `unlink()` |
 | 28/12, 20:13 - 20:53 | 5 | Expérience A : ajouté la règle des 14 jours dans `Pret::valider()` et 2 vérifications dans `tests/modeles.php` (14 jours accepté, 15 jours refusé). Expérience B : lancé les 3 commandes `grep` | Aucune | Aucune correction nécessaire : les 3 commandes n'affichent rien |
-| | 6 | | | |
+| 28/12, 20:57 - 21:20 | 6 | Défi C : ajouté `json()` dans `Controller`, `apiListe()` dans `EquipementController` et la route `/api/equipements` | Trouver le bon en-tête pour annoncer du JSON | `Content-Type: application/json; charset=utf-8` |
 
 ### Questions posées par le TP
 
@@ -145,10 +145,16 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : C, réponse JSON
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+  1. `json()` est dans `Controller`, pour que tous les contrôleurs puissent s'en servir (par exemple une future adresse `/api/prets`). Elle est `protected`, car seuls les contrôleurs l'appellent, alors que `erreur()` est `public` parce que le routeur l'appelle.
+  2. `apiListe()` réutilise `Equipement::tous()` : pas de deuxième requête SQL, et la recherche `?q=` marche aussi.
+  3. `JSON_UNESCAPED_UNICODE` garde les accents lisibles, et `JSON_THROW_ON_ERROR` signale une erreur si la conversion échoue.
+- **Résultat** (captures dans `journal/seance-04/captures/`) : `/api/equipements` renvoie les 4 équipements en JSON avec le code 200 et le bon en-tête ; `?q=cam` ne renvoie que la caméra ; `?q=zzz` renvoie `[]` ; en `POST`, code 405. Le modèle n'a pas changé.
+
+  ![Réponse JSON de /api/equipements](captures/api-equipements.png)
+
+- **Limites constatées** : l'adresse permet seulement de lire la liste, pas d'ajouter un prêt ; tout le monde peut y accéder ; pour une adresse inconnue comme `/api/rien`, l'erreur 404 est encore une page HTML et pas du JSON.
 
 ---
 
