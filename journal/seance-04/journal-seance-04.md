@@ -43,7 +43,7 @@ Les trois :
 | 28/12, 18:11 - 18:21 | 2 | Complété les trous de `app/autoload.php` (préfixe `App\` et séparateur `/`) ; déplacé la configuration dans `config/config.php` ; réécrit `public/index.php` avec `Router` et `Request` ; testé le chargeur avec `essai.php`, qui affiche les 4 équipements | aucune |aucune|
 | 28/12, 18:23 - 19:52 | 3 | Écrit `Request`, `Controller` et `Router` dans `app/Core/`, la table `config/routes.php`, le modèle `Pret` et les 3 contrôleurs ; déplacé les vues dans `app/Views/` ; `init.php` utilise `Database::connexion()` ; supprimé `src/` et `templates/` ; retesté les pages, un prêt, un retour et les codes 404, 405 et 409 | Réorganisation des dossiers : les vues ont changé de place, donc les chemins de `vue()` n'étaient plus bons ; `layout.php` avait besoin de `chemin_courant()`, qui n'avait pas été repris dans `app/helpers.php` ; `init.php` dépendait encore de `src/`, donc impossible de supprimer ce dossier tout de suite | Chemins changés vers `app/Views/` ; `chemin_courant()` ajouté dans `app/helpers.php` ; `init.php` passé sur `config/config.php`, le chargeur automatique et `Database::connexion()`, puis `src/` et `templates/` supprimés à la fin |
 | 28/12, 19:58 - 20:10 | 4 | Écrit `tests/modeles.php` : fonction `verifier()` et 8 vérifications sur `Equipement` et `Pret`, avec une base de test créée dans `data/` puis supprimée | Configuration : `DB_FILE` était définie deux fois, par le test et par `config/config.php` ; Windows refuse de supprimer la base de test tant que la connexion est ouverte | `defined('DB_FILE') \|\| define(...)` : la configuration garde la base du test si elle existe déjà ;  ajouté `Database::fermer()` avant `unlink()` |
-| | 5 | | | |
+| 28/12, 20:13 - 20:53 | 5 | Expérience A : ajouté la règle des 14 jours dans `Pret::valider()` et 2 vérifications dans `tests/modeles.php` (14 jours accepté, 15 jours refusé). Expérience B : lancé les 3 commandes `grep` | Aucune | Aucune correction nécessaire : les 3 commandes n'affichent rien |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -79,7 +79,9 @@ Les trois :
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : un seul fichier de l'application, `app/Models/Pret.php` (une condition ajoutée dans `valider()`)
+> 
+> En séance 2, il aurait aussi fallu un seul fichier, `formulaire.php`, car il n'y avait qu'un formulaire. Mais ce fichier mélange la lecture du formulaire, les règles, le SQL et le HTML : il faut chercher le bon endroit, et on ne peut tester la règle qu'à la main dans le navigateur. Avec d'autres pages qui enregistre des prêts, il aurait fallu recopier la règle, alors qu'ici elle resterait à un seul endroit.
 
 ---
 
@@ -87,19 +89,19 @@ Les trois :
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | 8 écrites, 8 réussies, code de sortie 0 | Oui |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo\|<html\|<div" app/Models` | | |
-| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 10 écrites (8 en partie 4, puis 2 pour la règle des 14 jours), 10 réussies, code de sortie 0 | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Rien ne s'affiche | Oui |
+| `grep -rnE "echo\|<html\|<div" app/Models` | Rien ne s'affiche | Oui |
+| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` | Rien ne s'affiche | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | 200 pour l'accueil, la liste, le détail et le formulaire ; 404 pour `/equipements/999` et une adresse inconnue ; 405 pour `POST /equipements` et `GET /prets/3/retour` ; 302 après un prêt ou un retour ; 409 pour un prêt déjà rendu | Oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : le retour prévu ne peut pas dépasser la date de sortie de plus de 14 jours. 2 fichiers modifiés : `app/Models/Pret.php` (la règle) et `tests/modeles.php` (2 vérifications). Pour une sortie le 28/12/2026, le 11/01/2027 est accepté et le 12/01/2027 est refusé.
+- **Même modification dans la séance 2 : fichiers concernés** : 1 fichier, `formulaire.php`, où les règles sont mélangées avec le SQL et le HTML.
+- **Conclusion sur la séparation des responsabilités** : le nombre de fichiers est presque le même, car l'application est petite. Le gain est ailleurs : on sait où écrire la règle, on ne touche ni au SQL ni au HTML, et on la vérifie en une commande sans navigateur.
 
 ---
 
