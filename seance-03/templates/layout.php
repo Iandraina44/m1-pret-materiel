@@ -30,6 +30,11 @@
     </nav>
   </header>
 
+  <?php if ($confirmation): ?>
+    <div class="container mt-4">
+      <div class="alert alert-success" role="alert"><?= e($confirmation) ?></div>
+    </div>
+  <?php endif; ?>
 
   <?= $contenu ?>
 

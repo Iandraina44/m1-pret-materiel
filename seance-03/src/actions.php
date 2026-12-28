@@ -96,6 +96,7 @@ function action_enregistrer(): void
         $stmt->execute(['Prêté', $equipement_selectionne_id]);
 
         $pdo->commit();
+        $_SESSION['confirmation'] = 'Prêt enregistré.';
         rediriger('/equipements/' . $equipement_selectionne_id);
     }
     vue('formulaire', [
@@ -131,6 +132,7 @@ function action_enregistrer(): void
     $stmt = $pdo->prepare('UPDATE equipements SET etat = ? WHERE id = ?');
     $stmt->execute(['Disponible', $pret['equipement_id']]);
     $pdo->commit();
+    $_SESSION['confirmation'] = 'Retour enregistré.';
 
     rediriger('/equipements/' . $pret['equipement_id']);
 }

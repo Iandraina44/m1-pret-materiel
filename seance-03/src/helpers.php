@@ -25,6 +25,8 @@ function vue(string $gabarit, array $donnees, string $titre): void
     extract($donnees);
     ob_start();
     require RACINE . '/templates/' . $gabarit . '.php';
+    $confirmation = $_SESSION['confirmation'] ?? null;
+    unset($_SESSION['confirmation']);
     $contenu = ob_get_clean();
     require RACINE . '/templates/layout.php';
 }
