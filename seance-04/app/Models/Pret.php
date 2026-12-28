@@ -40,6 +40,10 @@ class Pret
         if (date_valide($valeurs['date_sortie']) && date_valide($valeurs['date_retour']) && $valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs['date_retour'] = 'Le retour prévu ne peut pas être avant la sortie.';
         }
+        if (date_valide($valeurs['date_sortie']) && date_valide($valeurs['date_retour'])
+            && $valeurs['date_retour'] > date('Y-m-d', strtotime($valeurs['date_sortie'] . ' +14 days'))) {
+            $erreurs['date_retour'] = 'Un prêt ne peut pas dépasser 14 jours.';
+        }
         if (!Equipement::estDisponible($valeurs['equipement_selectionne_id'])) {
             $erreurs['equipement'] = 'Cet équipement n\'est pas disponible.';
         }

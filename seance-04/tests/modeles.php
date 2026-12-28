@@ -40,6 +40,9 @@ verifier(Pret::valider($valeurs) === [], 'valider() accepte un prêt correct');
 verifier(isset(Pret::valider(['email' => 'dadsadggsajdgsdas'] + $valeurs)['email']), 'valider() refuse un e-mail invalide');
 verifier(isset(Pret::valider(['equipement_selectionne_id' => 2] + $valeurs)['equipement']), 'valider() refuse un équipement déjà prêté');
 
+verifier(Pret::valider(['date_retour' => '2027-01-11'] + $valeurs) === [], 'valider() accepte un prêt de 14 jours');
+verifier(isset(Pret::valider(['date_retour' => '2027-01-12'] + $valeurs)['date_retour']), 'valider() refuse un prêt de 15 jours');
+
 Pret::enregistrer($valeurs);
 verifier(Equipement::trouver(3)['etat'] === 'Prêté', 'enregistrer() passe l\'équipement à « Prêté »');
 
