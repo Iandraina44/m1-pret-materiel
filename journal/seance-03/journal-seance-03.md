@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | Affiché la méthode, l'URI et le chemin dans `public/index.php` ; complété `chemin_courant()` dans `src/helpers.php` et déplacé `e()` ; créé `src/config.php` (3 constantes) et `src/db.php` (connexion ouverte une seule fois) | Constantes écrites sans `const`, donc erreur de syntaxe ; `RACINE` mise à `/` au lieu du dossier du projet ; condition inversée dans `connecter()` (`!== null`) ; confusion entre `inc/db.php` et `src/db.php` | `const` pour les valeurs simples, `define()` avec `dirname(__DIR__)` pour `RACINE` ; `static $pdo = null` et `=== null` : le 2e appel renvoie la même connexion. |
-| | 2 | | | |
+| | 2 | Complété les motifs de `src/routes.php` et les trous de `src/router.php` ; créé 6 actions provisoires dans `src/actions.php` et une fonction `erreur()` provisoire ; `public/index.php` charge les fichiers et appelle `repartir()` | Comprendre comment `$action(...)` peut appeler une fonction | `$action` contient le nom d'une fonction (par exemple `action_detail`), et PHP appelle la fonction qui porte ce nom |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -56,7 +56,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` sort les valeurs d'un tableau pour les donner une par une à la fonction. Pour `/equipements/3`, le tableau vaut `[3]` et PHP appelle `action_detail(3)`. Si le tableau est vide, la fonction est appelée sans paramètre, comme `action_liste()`.
+>
+> 404 veut dire que l'adresse n'existe pas (`/equipements/abc`). 405 veut dire que l'adresse existe, mais pas avec cette méthode (`POST /equipements`). On sait donc si l'erreur vient de l'adresse ou de la méthode.
+>
+> Ce qui est capturé dans l'adresse est du texte (`'3'`). En le convertissant dans le routeur, on le fait une seule fois pour toutes les routes, et chaque action reçoit directement un entier (`int $id`). En séance 2, il fallait écrire `(int)` dans chaque page.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
