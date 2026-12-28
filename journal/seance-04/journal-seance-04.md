@@ -162,27 +162,34 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> - Modèle : lit et ecrit les donnees dans la base et contient les regles de gestion.
+> - Vue : elle affiche en HTML les données qu'on lui donne.
+> - Contrôleur : il reçoit la requete, appelle le modèle, puis choisit la vue a afficher.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> - Le modèle ne connaît ni la vue ni le controleur 
+> - La vue et le controleur n'accedent pas directement à la base : le controleur passe par le modèle, et la vue recoit ses donnees du controleur.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Il charge le fichier d'une classe la premiere fois qu'on l'utilise, donc pas besoin d'écrire un require par classe.
+>
+> Il enleve le préfixe `App\`, remplace les `\` par des `/` et ajoute `.php` : `App\Models\Pret` donne `app/Models/Pret.php`.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> C'est plus rapide : une seule commande, `php tests/modeles.php`, relance toutes les vérifications après chaque changement, sans remplir de formulaire. Si un test echoue, on sait que le probleme vient du modele et pas de la route ou de la vue.On test les models (creation lecture,ect ... avant de les implemeter )
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> - Une methode `static` s'appelle sur la classe, sans creer d'objet : `Equipement::trouver(3)`.
+> - Une methode d'instance s'appelle sur un objet créé avec `new` et utilise ses donnees avec `$this` 
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> - **Tout est écrit et maintenu à la main** : le routeur, par exemple, demande une expression régulière pour chaque adresse, et il faut corriger ses erreurs soi-même.
+> - **Le SQL se répète dans les modèles** : `trouver()` est écrite dans `Equipement` et dans `Pret` avec presque la même requête, et il faudrait la réécrire pour chaque nouvelle table.
 
 ---
 
