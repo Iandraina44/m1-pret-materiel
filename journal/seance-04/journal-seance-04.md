@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** | ETU002453 |
 | **Nom et prénom** | RABARISOA RANAIVO Iandraina ARivonjy |
-| **Date** | |
-| **Durée réelle** | |
+| **Date** | 28/12/2026 |
+| **Durée réelle** | Environ 2 h 20, sans les pauses |
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `262a382` |
 | **Système et version de PHP** | Windows 11 Pro, PHP 8.3.13 (extension `pdo_sqlite` activée) |
 
 ---
@@ -39,7 +39,7 @@ Les trois :
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Complété `connexion()` dans `app/Core/Database.php` (connexion ouverte une seule fois, gardée dans `self::$pdo`) ; écrit le modèle `app/Models/Equipement.php` avec 5 méthodes statiques : `trouver()`, `tous()` avec la recherche, `disponibles()`, `estDisponible()` et `decompte()` | Aucune | Aucune correction nécessaire |
+| 28/12, 17:11 - 17:24 | 1 | Complété `connexion()` dans `app/Core/Database.php` (connexion ouverte une seule fois, gardée dans `self::$pdo`) ; écrit le modèle `app/Models/Equipement.php` avec 5 méthodes statiques : `trouver()`, `tous()` avec la recherche, `disponibles()`, `estDisponible()` et `decompte()` | Aucune | Aucune correction nécessaire |
 | 28/12, 18:11 - 18:21 | 2 | Complété les trous de `app/autoload.php` (préfixe `App\` et séparateur `/`) ; déplacé la configuration dans `config/config.php` ; réécrit `public/index.php` avec `Router` et `Request` ; testé le chargeur avec `essai.php`, qui affiche les 4 équipements | aucune |aucune|
 | 28/12, 18:23 - 19:52 | 3 | Écrit `Request`, `Controller` et `Router` dans `app/Core/`, la table `config/routes.php`, le modèle `Pret` et les 3 contrôleurs ; déplacé les vues dans `app/Views/` ; `init.php` utilise `Database::connexion()` ; supprimé `src/` et `templates/` ; retesté les pages, un prêt, un retour et les codes 404, 405 et 409 | Réorganisation des dossiers : les vues ont changé de place, donc les chemins de `vue()` n'étaient plus bons ; `layout.php` avait besoin de `chemin_courant()`, qui n'avait pas été repris dans `app/helpers.php` ; `init.php` dépendait encore de `src/`, donc impossible de supprimer ce dossier tout de suite | Chemins changés vers `app/Views/` ; `chemin_courant()` ajouté dans `app/helpers.php` ; `init.php` passé sur `config/config.php`, le chargeur automatique et `Database::connexion()`, puis `src/` et `templates/` supprimés à la fin |
 | 28/12, 19:58 - 20:10 | 4 | Écrit `tests/modeles.php` : fonction `verifier()` et 8 vérifications sur `Equipement` et `Pret`, avec une base de test créée dans `data/` puis supprimée | Configuration : `DB_FILE` était définie deux fois, par le test et par `config/config.php` ; Windows refuse de supprimer la base de test tant que la connexion est ouverte | `defined('DB_FILE') \|\| define(...)` : la configuration garde la base du test si elle existe déjà ;  ajouté `Database::fermer()` avant `unlink()` |
@@ -111,22 +111,32 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 3, niveau 2 (`app/Core/Router.php`)
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Prompt envoyé** : « Explique-moi comment le routeur est censé marcher dans ce projet, différemment de l'ancien. »
+- **Réponse retenue (résumé)** : en séance 3, la route contenait le nom d'une fonction, appelée avec `$action(...)`. Maintenant, elle contient une classe et une méthode : le routeur crée le contrôleur avec `new $classe($requete)`, puis appelle `$controleur->$methode(...)`. 
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : 11 requêtes testées avec des contrôleurs provisoires : la bonne méthode est appelée, 404 pour une adresse inconnue et 405 pour une mauvaise méthode.
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 3, niveau 2 (`app/Core/Controller.php`)
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Prompt envoyé** : « Quels chemins modifier dans `vue()` pour suivre la nouvelle arborescence ? »
+- **Réponse retenue (résumé)** : seulement les 2 chemins, pour suivre la nouvelle arborescence : `/templates/` devient `/app/Views/`, pour la vue et pour `layout.php`.
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : affichage de l'accueil, de la liste, du détail, du formulaire et de la page d'erreur, sans avertissement.
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4, niveau 2 (`tests/modeles.php`)
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Donne les bonnes pratiques du test unitaire. »
+- **Réponse retenue (résumé)** : des tests indépendants des vraies données, un seul comportement par test, un message clair, des cas valides et invalides, et un code de sortie non nul en cas d'échec. Dans `tests/modeles.php`, cela donne : une base de test séparée, créée avec `schema.sql` ; `verifier()` qui affiche `OK` ou `ÉCHEC` ; les tests qui modifient la base à la fin ; puis la suppression de la base. La structure du fichier et la plupart des vérifications avaient été écrites par l'IA, avant cette question.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune juste une explication 
+- **Vérification effectuée (documentation, test, relecture du code)** : `php tests/modeles.php` : toutes les vérifications passent. En cassant volontairement `valider()` sur une copie, le bon test affiche `ÉCHEC`.
 - **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
@@ -139,7 +149,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Class "App\Models\Equipement" not found` (à la première utilisation du modèle) | Un trou de l'énoncé était resté dans `app/Models/Equipement.php`, ligne 2 : `namespace App\___;`. PHP l'accepte, mais la classe n'a pas le bon nom | `namespace App\Models;` | Vérifier que l'espace de noms correspond au dossier du fichier, et chercher les `___` restants |
+| `SQLSTATE[HY000]: General error: 1 table prets has no column named date_retour` (`app/Models/Pret.php`, ligne 59) | Le champ du formulaire s'appelle `date_retour`, mais la colonne de la table s'appelle `date_retour_prevue` | `date_retour_prevue` dans le `INSERT` | Relire `schema.sql` avant d'écrire une requête(eviter de se fier a l'auto complete) |
+| `Constant DB_FILE already defined` (`config/config.php`, ligne 3) | `DB_FILE` était définie par `tests/modeles.php`, puis une deuxième fois par la configuration | `defined('DB_FILE') \|\| define('DB_FILE', ...)` : la configuration ne la définit que si elle n'existe pas | Tester avec `defined()` les constantes qu'un autre script peut choisir |
+| `unlink(...): Resource temporarily unavailable` (`tests/modeles.php`, à la fin) | Windows refuse de supprimer la base de test tant que la connexion est ouverte | Ajouté `Database::fermer()`, appelée avant `unlink()` | Fermer la connexion avant de supprimer le fichier de la base |
 
 ---
 
@@ -184,7 +197,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
 > - Une methode `static` s'appelle sur la classe, sans creer d'objet : `Equipement::trouver(3)`.
-> - Une methode d'instance s'appelle sur un objet créé avec `new` et utilise ses donnees avec `$this` 
+> - Une methode d'instance s'appelle sur un objet créé avec `new` et utilise ses donnees avec `$this` : `$this->requete->post('email')` dans `PretController`, où `$this->requete` est un objet `Request`.
 
 **6. Deux limites de ce MVC fait maison**
 
@@ -195,34 +208,34 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la séparation entre modèle, vue et contrôleur. Pour le défi JSON, `Equipement::tous()` sert à la page HTML et à `/api/equipements`, sans changer le modèle.
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `app/autoload.php`, ligne 2 : `spl_autoload_register(function (string $classe): void {`, surtout comment PHP sait quand appeler cette fonction.
+- **Part du travail assistée par l'IA** (estimation en %) : 30 %. 
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1. 
-  2. 
-  3. 
-- **Question à poser en début de séance 5** :
+  1. Le routage : `Router` et les expressions régulières de `config/routes.php`.
+  2. La lecture de la requête : `Request` (méthode, chemin, `$_GET`, `$_POST`).
+  3. Le rendu des vues : `vue()` avec `extract` et `ob_start`, et l'appel à `e()` à écrire soi-même pour chaque valeur affichée.
+- **Question à poser en début de séance 5** : 
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | x |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | x | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | ☐ | ☐ | x |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | x |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé
