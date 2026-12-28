@@ -8,7 +8,7 @@
 | **Durée réelle** | Environ 2 h 20, sans les pauses |
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | `262a382` |
+| **Dernier commit** | `2190c88` |
 | **Système et version de PHP** | Windows 11 Pro, PHP 8.3.13 (extension `pdo_sqlite` activée) |
 
 ---
@@ -238,4 +238,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-04/` du dépôt public
 - [x] Captures dans `journal/seance-04/captures/`
 - [x] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] Tag `seance-04` créé et poussé
