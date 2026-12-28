@@ -40,7 +40,7 @@ Les trois :
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | Complété `connexion()` dans `app/Core/Database.php` (connexion ouverte une seule fois, gardée dans `self::$pdo`) ; écrit le modèle `app/Models/Equipement.php` avec 5 méthodes statiques : `trouver()`, `tous()` avec la recherche, `disponibles()`, `estDisponible()` et `decompte()` | Aucune | Aucune correction nécessaire |
-| | 2 | | | |
+| 28/12, 18:11 - 18:21 | 2 | Complété les trous de `app/autoload.php` (préfixe `App\` et séparateur `/`) ; déplacé la configuration dans `config/config.php` ; réécrit `public/index.php` avec `Router` et `Request` ; testé le chargeur avec `essai.php`, qui affiche les 4 équipements | aucune |aucune|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -59,7 +59,9 @@ Les trois :
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP l'appelle au moment où on utilise une classe qui n'est pas encore chargée, par exemple à la première ligne qui contient `Equipement::trouver(3)`. Il lui donne le nom complet de la classe, `App\Models\Equipement`. Le chargeur enlève le préfixe `App\`, remplace les `\` par des `/`, et charge `app/Models/Equipement.php`. Pour les utilisations suivantes, la classe est déjà connue, donc il n'est plus appelé. La ligne `use` seule ne charge rien : c'est juste un raccourci pour le nom.
+>
+> Si le nom du fichier ne correspond pas, `is_file()` renvoie `false` et le chargeur ne charge rien. PHP s'arrête alors avec une erreur fatale : `Class "App\Models\..." not found`. Il faut aussi respecter les majuscules : sous Windows, `equipement.php` serait trouvé quand même, mais pas sur un serveur Linux.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
