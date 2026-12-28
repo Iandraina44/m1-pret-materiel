@@ -39,7 +39,7 @@ Les trois :
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| | 1 | Complété `connexion()` dans `app/Core/Database.php` (connexion ouverte une seule fois, gardée dans `self::$pdo`) ; écrit le modèle `app/Models/Equipement.php` avec 5 méthodes statiques : `trouver()`, `tous()` avec la recherche, `disponibles()`, `estDisponible()` et `decompte()` | Aucune | Aucune correction nécessaire |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
