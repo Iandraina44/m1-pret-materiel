@@ -42,7 +42,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 3 | Migré les pages une par une : SQL et vérifications dans `src/actions.php`, HTML dans `templates/`, mise en page commune dans `layout.php` avec `vue()` ; ajouté `url()`, `rediriger()`, `classe_etat()` et la page d'erreur ; créé le retour d'un prêt | `Cannot redeclare action_accueil()` :  liens vers des adresses qui n'existent pas (`/prets/formulaire`, `/prets/enregistrer`) probleme autocomplete ; | Desactiver l'auto complete (copilot) |
 | | 4 | Testé les 9 requêtes du tableau, avec le code HTTP de chacune | Quel code renvoyer pour un prêt déjà rendu : l'adresse et la méthode sont bonnes | Code 409 (conflit) avec le message « Ce prêt est déjà rendu. » ; aucune autre correction nécessaire |
 | | 5 | Sur une copie locale du projet, mis la base dans `public/` et testé `/pret.sqlite`, puis remis la base dans `data/` et testé les fichiers protégés | Aucune, pas de nouveau code à écrire | Le projet n'a pas été modifié : la base reste dans `data/` |
-| | 6 | | | |
+| | 6 | Défi B : message « Prêt enregistré. » ou « Retour enregistré. » affiché une seule fois, grâce à la session PHP | Garder le message après la redirection, car une variable normale est perdue entre deux pages | Message mis dans `$_SESSION` avant `rediriger()` ; `vue()` le copie dans `$confirmation`, puis le supprime de la session avec `unset` |
 
 ### Questions posées par le TP
 
@@ -139,10 +139,17 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : B, message de confirmation.
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+  - `session_start()` est au début de `public/index.php`, car il envoie un cookie et doit passer avant tout affichage. Comme c'est le seul point d'entrée, il est écrit une seule fois.
+  - `action_enregistrer()` et `action_retour()` mettent le message dans `$_SESSION['confirmation']` après le `commit()` : il n'y a donc pas de message si l'enregistrement échoue.
+  - `vue()` copie le message dans une variable, puis supprime seulement la clé `confirmation`. Il ne reste rien pour la page suivante.
+  - `layout.php` affiche le message avec `e()`. Il est dans la mise en page, donc il marche sur toutes les pages, et le gabarit ne lit pas la session.
+- **Résultat** (captures dans `journal/seance-03/captures/`) : le message s'affiche après un prêt et après un retour, et disparaît quand on actualise la page. Il n'apparaît pas quand le formulaire contient des erreurs.
+
+  ![Message de confirmation après un prêt](captures/message-confirmation.png)
+
+- **Limites constatées** : un seul message à la fois, le dernier remplace le précédent. Si une autre page est ouverte dans un autre onglet juste après l'enregistrement, c'est elle qui peut afficher le message.
 
 ---
 
