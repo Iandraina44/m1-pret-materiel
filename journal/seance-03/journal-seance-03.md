@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 2 | Complété les motifs de `src/routes.php` et les trous de `src/router.php` ; créé 6 actions provisoires dans `src/actions.php` et une fonction `erreur()` provisoire ; `public/index.php` charge les fichiers et appelle `repartir()` | Comprendre comment `$action(...)` peut appeler une fonction | `$action` contient le nom d'une fonction (par exemple `action_detail`), et PHP appelle la fonction qui porte ce nom |
 | | 3 | Migré les pages une par une : SQL et vérifications dans `src/actions.php`, HTML dans `templates/`, mise en page commune dans `layout.php` avec `vue()` ; ajouté `url()`, `rediriger()`, `classe_etat()` et la page d'erreur ; créé le retour d'un prêt | `Cannot redeclare action_accueil()` :  liens vers des adresses qui n'existent pas (`/prets/formulaire`, `/prets/enregistrer`) probleme autocomplete ; | Desactiver l'auto complete (copilot) |
 | | 4 | Testé les 9 requêtes du tableau, avec le code HTTP de chacune | Quel code renvoyer pour un prêt déjà rendu : l'adresse et la méthode sont bonnes | Code 409 (conflit) avec le message « Ce prêt est déjà rendu. » ; aucune autre correction nécessaire |
-| | 5 | | | |
+| | 5 | Sur une copie locale du projet, mis la base dans `public/` et testé `/pret.sqlite`, puis remis la base dans `data/` et testé les fichiers protégés | Aucune, pas de nouveau code à écrire | Le projet n'a pas été modifié : la base reste dans `data/` |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -70,7 +70,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : ils ne doivent jamais être dans le dossier public. On y met seulement ce que le navigateur doit recevoir : `index.php`, le CSS, les images. Il ne faut pas non plus mettre les mots de passe et la base sur GitHub, d'où la ligne `data/*.sqlite` dans `.gitignore`.
 
 ---
 
@@ -92,10 +92,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite`, code 200. Le serveur envoie toute la base (20 Ko), et on peut y lire les noms et les e-mails, par exemple `rakoto@example.com`.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois. `/pret.sqlite` donne aussi 404.
+- **Explication du risque** : si l'adresse est connue ou devinée, n'importe qui peut télécharger la base sans se connecter. Le serveur envoie le fichier directement, sans passer par `index.php`, donc aucun contrôle du code ne peut l'empêcher.
+- **Règle d'architecture retenue** : le serveur pointe seulement sur `public/`. Le code, la configuration et la base sont à côté, et PHP peut quand même les lire.
 
 ---
 
