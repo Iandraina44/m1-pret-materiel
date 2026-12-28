@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** | ETU002453 |
 | **Nom et prénom** | RABARISOA RANAIVO Iandraina ARivonjy |
-| **Date** | |
-| **Durée réelle** | |
+| **Date** | 23/12/2026 et 28/12/2026 |
+| **Durée réelle** | Environ 2 h 50, sans les pauses |
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** |  |
 | **Système et version de PHP** | Windows 11 Pro, PHP 8.3.13 (extension `pdo_sqlite` activée) |
 
 ---
@@ -37,12 +37,12 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Affiché la méthode, l'URI et le chemin dans `public/index.php` ; complété `chemin_courant()` dans `src/helpers.php` et déplacé `e()` ; créé `src/config.php` (3 constantes) et `src/db.php` (connexion ouverte une seule fois) | Constantes écrites sans `const`, donc erreur de syntaxe ; `RACINE` mise à `/` au lieu du dossier du projet ; condition inversée dans `connecter()` (`!== null`) ; confusion entre `inc/db.php` et `src/db.php` | `const` pour les valeurs simples, `define()` avec `dirname(__DIR__)` pour `RACINE` ; `static $pdo = null` et `=== null` : le 2e appel renvoie la même connexion. |
-| | 2 | Complété les motifs de `src/routes.php` et les trous de `src/router.php` ; créé 6 actions provisoires dans `src/actions.php` et une fonction `erreur()` provisoire ; `public/index.php` charge les fichiers et appelle `repartir()` | Comprendre comment `$action(...)` peut appeler une fonction | `$action` contient le nom d'une fonction (par exemple `action_detail`), et PHP appelle la fonction qui porte ce nom |
-| | 3 | Migré les pages une par une : SQL et vérifications dans `src/actions.php`, HTML dans `templates/`, mise en page commune dans `layout.php` avec `vue()` ; ajouté `url()`, `rediriger()`, `classe_etat()` et la page d'erreur ; créé le retour d'un prêt | `Cannot redeclare action_accueil()` :  liens vers des adresses qui n'existent pas (`/prets/formulaire`, `/prets/enregistrer`) probleme autocomplete ; | Desactiver l'auto complete (copilot) |
-| | 4 | Testé les 9 requêtes du tableau, avec le code HTTP de chacune | Quel code renvoyer pour un prêt déjà rendu : l'adresse et la méthode sont bonnes | Code 409 (conflit) avec le message « Ce prêt est déjà rendu. » ; aucune autre correction nécessaire |
-| | 5 | Sur une copie locale du projet, mis la base dans `public/` et testé `/pret.sqlite`, puis remis la base dans `data/` et testé les fichiers protégés | Aucune, pas de nouveau code à écrire | Le projet n'a pas été modifié : la base reste dans `data/` |
-| | 6 | Défi B : message « Prêt enregistré. » ou « Retour enregistré. » affiché une seule fois, grâce à la session PHP | Garder le message après la redirection, car une variable normale est perdue entre deux pages | Message mis dans `$_SESSION` avant `rediriger()` ; `vue()` le copie dans `$confirmation`, puis le supprime de la session avec `unset` |
+| 23/12, 21:32 - 21:45 | 1 | Affiché la méthode, l'URI et le chemin dans `public/index.php` ; complété `chemin_courant()` dans `src/helpers.php` et déplacé `e()` ; créé `src/config.php` (3 constantes) et `src/db.php` (connexion ouverte une seule fois) | Constantes écrites sans `const`, donc erreur de syntaxe ; `RACINE` mise à `/` au lieu du dossier du projet ; condition inversée dans `connecter()` (`!== null`) ; confusion entre `inc/db.php` et `src/db.php` | `const` pour les valeurs simples, `define()` avec `dirname(__DIR__)` pour `RACINE` ; `static $pdo = null` et `=== null` : le 2e appel renvoie la même connexion. |
+| 23/12, 21:49 - 22:31 | 2 | Complété les motifs de `src/routes.php` et les trous de `src/router.php` ; créé 6 actions provisoires dans `src/actions.php` et une fonction `erreur()` provisoire ; `public/index.php` charge les fichiers et appelle `repartir()` | Comprendre comment `$action(...)` peut appeler une fonction | `$action` contient le nom d'une fonction (par exemple `action_detail`), et PHP appelle la fonction qui porte ce nom |
+| 28/12, 10:53 - 12:29 | 3 | Migré les pages une par une : SQL et vérifications dans `src/actions.php`, HTML dans `templates/`, mise en page commune dans `layout.php` avec `vue()` ; ajouté `url()`, `rediriger()`, `classe_etat()` et la page d'erreur ; créé le retour d'un prêt | `Cannot redeclare action_accueil()` :  liens vers des adresses qui n'existent pas (`/prets/formulaire`, `/prets/enregistrer`) probleme autocomplete ; | Desactiver l'auto complete (copilot) |
+| 28/12, 12:25 - 12:30 | 4 | Testé les 9 requêtes du tableau, avec le code HTTP de chacune | Quel code renvoyer pour un prêt déjà rendu : l'adresse et la méthode sont bonnes | Code 409 (conflit) avec le message « Ce prêt est déjà rendu. » ; aucune autre correction nécessaire |
+| 28/12, 14:43 - 15:01 | 5 | Sur une copie locale du projet, mis la base dans `public/` et testé `/pret.sqlite`, puis remis la base dans `data/` et testé les fichiers protégés | Aucune, pas de nouveau code à écrire | Le projet n'a pas été modifié : la base reste dans `data/` |
+| 28/12, 15:01 - 15:08 | 6 | Défi B : message « Prêt enregistré. » ou « Retour enregistré. » affiché une seule fois, grâce à la session PHP | Garder le message après la redirection, car une variable normale est perdue entre deux pages | Message mis dans `$_SESSION` avant `rediriger()` ; `vue()` le copie dans `$confirmation`, puis le supprime de la session avec `unset` |
 
 ### Questions posées par le TP
 
@@ -105,22 +105,22 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : partie 2, niveau 1
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : « Explique ça : `$action(...array_map('intval', $trouve));`. Cette ligne appelle la fonction, PHP cherche une fonction existante avec ce nom ? »
+- **Réponse retenue (résumé)** : oui. `$action` contient un texte, par exemple `'action_detail'`, et PHP appelle la fonction qui porte ce nom. `intval` transforme le texte `'3'` en nombre, et `...` sort la valeur du tableau : on obtient `action_detail(3)`.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `/equipements/3` affiche bien `action_detail 3`.
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : partie 2, niveau 1
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : « Que fait cette ligne : `if (preg_match($motif, $chemin, $trouve) !== 1) { continue; }` ? »
+- **Réponse retenue (résumé)** : si l'adresse ne correspond pas au motif, on passe à la route suivante. `preg_match` renvoie 1 si ça correspond, et remplit `$trouve` avec ce qui est capturé.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `/equipements/3` appelle bien `action_detail`, et `/equipements/abc` donne une erreur 404.
 - **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
@@ -133,7 +133,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Pas de message PHP : le formulaire de recherche envoyait vers `liste.php`, qui n'a plus de route (404) | Ancienne adresse gardée dans `templates/liste.php` | Remplacé par `url('/equipements')` | Chercher `.php"` dans `templates/` après la migration |
 
 ---
 
@@ -157,60 +157,65 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Toutes les requêtes passent par un seul fichier, `public/index.php`. Il charge le code commun, puis le routeur choisit l'action selon la méthode et le chemin.
+>
+> En séance 2, chaque page était un point d'entrée : `liste.php`, `detail.php` et `formulaire.php` répétaient chacune le chargement de `db.php`, l'en-tête et le pied de page. Un changement commun, comme `session_start()`, s'écrit maintenant une seule fois.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Le serveur peut envoyer au navigateur tout fichier du dossier exposé. On y met donc seulement `index.php` et le CSS. Le code, la configuration et la base sont à côté : PHP peut les lire, mais aucune adresse n'y mène. Dans la partie 5, la base placée dans `public/` se téléchargeait (code 200) ; remise dans `data/`, elle donne 404.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Elle contient l'adresse demandée, sans le nom du serveur, avec les paramètres : par exemple `/equipements/3?q=cam`. On isole le chemin avec `parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)`, qui donne `/equipements/3`. Ensuite, `rtrim` enlève la barre finale, sauf pour `/`. C'est le rôle de `chemin_courant()`.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : rien ne correspond à l'adresse, soit parce qu'aucune route n'existe (`/equipements/abc`), soit parce que l'équipement n'existe pas (`/equipements/999`). 405 : l'adresse existe, mais pas avec cette méthode, par exemple `GET /prets/3/retour`, prévue seulement en POST.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` met l'affichage de côté, en mémoire, au lieu de l'envoyer au navigateur. Le gabarit est alors exécuté, puis `ob_get_clean()` renvoie le HTML produit et vide la mémoire. Ce HTML est mis dans `$contenu`, que `layout.php` affiche entre l'en-tête et le pied de page.
+>
+> Sans `ob_start()`, le HTML du gabarit partirait tout de suite, avant le `<!DOCTYPE html>` de la mise en page, et `$contenu` serait vide.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> - **Le SQL est dans les actions** : la requête des équipements disponibles est écrite deux fois, dans `action_formulaire()` et `action_enregistrer()`. Si une table change, il faut corriger plusieurs fonctions, et on ne peut pas tester le SQL séparément.
+> - **Les actions sont des fonctions globales dans un seul fichier** : deux fonctions ne peuvent pas avoir le même nom (j'ai eu l'erreur `Cannot redeclare action_accueil()`), et `actions.php` grossit à chaque nouvelle page. Des classes par sujet (équipements, prêts) régleraient ce problème.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le message affiché une seule fois avec la session : on le copie dans une variable, puis on le supprime avec `unset`.
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `src/routes.php`, ligne 5 : `['GET', '#^/equipements/(\d+)$#', 'action_detail']`, surtout les caractères `$#` à la fin du motif.
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1. 
-  2. 
-  3. 
+  1. Le SQL est écrit directement dans les actions, et la requête des équipements disponibles est écrite deux fois (affichage et enregistrement du formulaire).
+  2. `action_enregistrer()` fait trop de choses : lire le formulaire, vérifier, enregistrer et réafficher la page.
+  3. Toutes les actions sont des fonctions globales dans un seul fichier, qui grossit à chaque nouvelle page.
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | x |
+| Écrire une expression régulière simple | ☐ | ☐ | x | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | x |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | x | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | x |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [] Tag `seance-03` créé et poussé
