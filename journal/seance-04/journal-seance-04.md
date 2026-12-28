@@ -42,7 +42,7 @@ Les trois :
 | | 1 | Complété `connexion()` dans `app/Core/Database.php` (connexion ouverte une seule fois, gardée dans `self::$pdo`) ; écrit le modèle `app/Models/Equipement.php` avec 5 méthodes statiques : `trouver()`, `tous()` avec la recherche, `disponibles()`, `estDisponible()` et `decompte()` | Aucune | Aucune correction nécessaire |
 | 28/12, 18:11 - 18:21 | 2 | Complété les trous de `app/autoload.php` (préfixe `App\` et séparateur `/`) ; déplacé la configuration dans `config/config.php` ; réécrit `public/index.php` avec `Router` et `Request` ; testé le chargeur avec `essai.php`, qui affiche les 4 équipements | aucune |aucune|
 | 28/12, 18:23 - 19:52 | 3 | Écrit `Request`, `Controller` et `Router` dans `app/Core/`, la table `config/routes.php`, le modèle `Pret` et les 3 contrôleurs ; déplacé les vues dans `app/Views/` ; `init.php` utilise `Database::connexion()` ; supprimé `src/` et `templates/` ; retesté les pages, un prêt, un retour et les codes 404, 405 et 409 | Réorganisation des dossiers : les vues ont changé de place, donc les chemins de `vue()` n'étaient plus bons ; `layout.php` avait besoin de `chemin_courant()`, qui n'avait pas été repris dans `app/helpers.php` ; `init.php` dépendait encore de `src/`, donc impossible de supprimer ce dossier tout de suite | Chemins changés vers `app/Views/` ; `chemin_courant()` ajouté dans `app/helpers.php` ; `init.php` passé sur `config/config.php`, le chargeur automatique et `Database::connexion()`, puis `src/` et `templates/` supprimés à la fin |
-| | 4 | | | |
+| 28/12, 19:58 - 20:10 | 4 | Écrit `tests/modeles.php` : fonction `verifier()` et 8 vérifications sur `Equipement` et `Pret`, avec une base de test créée dans `data/` puis supprimée | Configuration : `DB_FILE` était définie deux fois, par le test et par `config/config.php` ; Windows refuse de supprimer la base de test tant que la connexion est ouverte | `defined('DB_FILE') \|\| define(...)` : la configuration garde la base du test si elle existe déjà ;  ajouté `Database::fermer()` avant `unlink()` |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -71,7 +71,11 @@ Les trois :
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : le script teste seulement les modèles. On ne peut pas tester ainsi :
+>
+> - le routeur et les contrôleurs : ils ont besoin d'une vraie requête HTTP (adresse, méthode, formulaire), et `erreur()` et `rediriger()` se terminent par `exit`, ca arrêterait le script de test ;
+> - les codes HTTP, les redirections et le message gardé en session : il faut un serveur et un navigateur ou postman (curl)
+> - les vues : le script ne regarde pas le HTML
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -83,7 +87,7 @@ Les trois :
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
+| Nombre de vérifications écrites et nombre réussies | 8 écrites, 8 réussies, code de sortie 0 | Oui |
 | `grep -rn "Database" app/Controllers app/Views` | | |
 | `grep -rnE "echo\|<html\|<div" app/Models` | | |
 | `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` | | |
