@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | | 1 | Affiché la méthode, l'URI et le chemin dans `public/index.php` ; complété `chemin_courant()` dans `src/helpers.php` et déplacé `e()` ; créé `src/config.php` (3 constantes) et `src/db.php` (connexion ouverte une seule fois) | Constantes écrites sans `const`, donc erreur de syntaxe ; `RACINE` mise à `/` au lieu du dossier du projet ; condition inversée dans `connecter()` (`!== null`) ; confusion entre `inc/db.php` et `src/db.php` | `const` pour les valeurs simples, `define()` avec `dirname(__DIR__)` pour `RACINE` ; `static $pdo = null` et `=== null` : le 2e appel renvoie la même connexion. |
 | | 2 | Complété les motifs de `src/routes.php` et les trous de `src/router.php` ; créé 6 actions provisoires dans `src/actions.php` et une fonction `erreur()` provisoire ; `public/index.php` charge les fichiers et appelle `repartir()` | Comprendre comment `$action(...)` peut appeler une fonction | `$action` contient le nom d'une fonction (par exemple `action_detail`), et PHP appelle la fonction qui porte ce nom |
-| | 3 | | | |
+| | 3 | Migré les pages une par une : SQL et vérifications dans `src/actions.php`, HTML dans `templates/`, mise en page commune dans `layout.php` avec `vue()` ; ajouté `url()`, `rediriger()`, `classe_etat()` et la page d'erreur ; créé le retour d'un prêt | `Cannot redeclare action_accueil()` :  liens vers des adresses qui n'existent pas (`/prets/formulaire`, `/prets/enregistrer`) probleme autocomplete ; | Desactiver l'auto complete (copilot) |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -64,7 +64,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : un seul, `public/index.php`. Les autres fichiers PHP sont dans `src/` et `templates/`, en dehors de `public/`, donc le navigateur ne peut pas les ouvrir.
+>
+> Chaque ancienne page contenait le chargement de `db.php`, l'ouverture de la connexion, `$titre` et `$page`, et les `require` de l'en-tête et du pied de page. Maintenant, `index.php` charge les fichiers une fois et `vue()` ajoute la mise en page. La couleur de l'état, écrite dans la liste et dans le détail, est aussi dans une seule fonction, `classe_etat()`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
