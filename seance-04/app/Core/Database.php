@@ -7,7 +7,7 @@ class Database
 {
     private static ?PDO $pdo = null;
 
-    public static function ___(): PDO
+    public static function connexion(): PDO
     {
         if (self::$pdo === null) {
             self::$pdo = new PDO('sqlite:' . DB_FILE);
@@ -16,6 +16,6 @@ class Database
             self::$pdo->exec('PRAGMA foreign_keys = ON');
         }
 
-        return self::$___;
+        return self::$pdo;
     }
 }
