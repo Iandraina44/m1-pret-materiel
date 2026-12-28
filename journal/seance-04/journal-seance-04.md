@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | x | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | ☐ | x | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | x | ☐ | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
 
@@ -50,7 +50,12 @@ Les trois :
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : `static` veut dire que la méthode appartient à la classe . On l'appelle  sans faire `new` :ex: `Database::connexion()` 
+>
+> Une propriété statique existe une seule fois pour toute la classe et garde sa valeur entre les appels. Au premier appel, `$pdo` vaut `null`, donc `connexion()` ouvre la base et range la connexion dedans. Aux appels suivants, elle renvoie la même connexion : tous les modèles la partagent et on n'ouvre la base qu'une fois par requête HTTP
+>
+> `self::` désigne la classe elle-même et sert pour ce qui est statique, comme `self::$pdo`. `$this->` désigne un'objet créé avec `new` et sert pour ses propriétés et méthodes non statiques
+
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
