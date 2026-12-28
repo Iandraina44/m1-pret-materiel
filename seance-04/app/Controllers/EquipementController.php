@@ -23,4 +23,11 @@ class EquipementController extends Controller
         $prets = Pret::deEquipement($id);
         $this->vue('detail', ['equipement' => $equipement, 'prets' => $prets], 'Détail de l\'équipement');
     }
+
+    public function apiListe(): void
+    {
+        $q = $this->requete->get('q');
+        $equipements = Equipement::tous($q);
+        $this->json($equipements);
+    }
 }

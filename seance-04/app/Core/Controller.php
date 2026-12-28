@@ -30,4 +30,9 @@ class Controller
         $this->vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
         exit;
     }
+    protected function json(array $donnees): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    }
 }
