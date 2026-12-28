@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 1 | Affiché la méthode, l'URI et le chemin dans `public/index.php` ; complété `chemin_courant()` dans `src/helpers.php` et déplacé `e()` ; créé `src/config.php` (3 constantes) et `src/db.php` (connexion ouverte une seule fois) | Constantes écrites sans `const`, donc erreur de syntaxe ; `RACINE` mise à `/` au lieu du dossier du projet ; condition inversée dans `connecter()` (`!== null`) ; confusion entre `inc/db.php` et `src/db.php` | `const` pour les valeurs simples, `define()` avec `dirname(__DIR__)` pour `RACINE` ; `static $pdo = null` et `=== null` : le 2e appel renvoie la même connexion. |
 | | 2 | Complété les motifs de `src/routes.php` et les trous de `src/router.php` ; créé 6 actions provisoires dans `src/actions.php` et une fonction `erreur()` provisoire ; `public/index.php` charge les fichiers et appelle `repartir()` | Comprendre comment `$action(...)` peut appeler une fonction | `$action` contient le nom d'une fonction (par exemple `action_detail`), et PHP appelle la fonction qui porte ce nom |
 | | 3 | Migré les pages une par une : SQL et vérifications dans `src/actions.php`, HTML dans `templates/`, mise en page commune dans `layout.php` avec `vue()` ; ajouté `url()`, `rediriger()`, `classe_etat()` et la page d'erreur ; créé le retour d'un prêt | `Cannot redeclare action_accueil()` :  liens vers des adresses qui n'existent pas (`/prets/formulaire`, `/prets/enregistrer`) probleme autocomplete ; | Desactiver l'auto complete (copilot) |
-| | 4 | | | |
+| | 4 | Testé les 9 requêtes du tableau, avec le code HTTP de chacune | Quel code renvoyer pour un prêt déjà rendu : l'adresse et la méthode sont bonnes | Code 409 (conflit) avec le message « Ce prêt est déjà rendu. » ; aucune autre correction nécessaire |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -78,15 +78,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200, page d'accueil | Oui |
+| `GET /equipements/` | 200, la liste : `rtrim` enlève la barre finale | Oui |
+| `GET /equipements/3?q=x` | 200, page du Raspberry Pi 4 : `?q=x` ne fait pas partie du chemin | Oui |
+| `GET /equipements/999` | 404, « Équipement introuvable » : la route existe mais pas l'équipement | Oui |
+| `GET /equipements/abc` | 404, « Page introuvable. » : `\d+` accepte seulement des chiffres | Oui |
+| `POST /equipements` | 405 : l'adresse existe seulement en GET | Oui |
+| `GET /prets/3/retour` | 405 : l'adresse existe seulement en POST | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 409, « Ce prêt est déjà rendu. », rien n'est modifié | Oui |
+| `GET /index.php` | 404 : aucune route pour cette adresse | Oui |
 
 ---
 
