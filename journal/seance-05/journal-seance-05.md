@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | x | ☐ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | x | ☐ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | x | ☐ |
+| Lire le code source d'une bibliothèque | x | ☐ | ☐ | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | x | ☐ |
 
 Rappelez les trois éléments de code écrits à la main que vous aviez notés à la fin de la séance 4.
 
@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 29/12, 20:46 - 21:01 | 1 | Copié `seance-04/` en `seance-05/`, installé Flight 3.19.6 avec Composer et ignoré `vendor/` ; ajouté la section `autoload` (PSR-4) dans `composer.json` et lancé `composer dump-autoload` ; remplacé `app/autoload.php` par `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php` ; les 10 tests passent | Chemin de `vendor/autoload.php` faux dans `init.php` : ce fichier est à la racine de `seance-05/`, pas dans un sous-dossier | `__DIR__ . '/vendor/autoload.php'`, sans `..` |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,7 +48,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : `composer.lock` contient la version exacte de chaque bibliothèque installée dans composer. `composer.json` donne seulement la version acceptée : `^3.19` veut dire 3.19 ou plus, mais pas 4. On versionne `composer.lock` pour que tout le monde installe exactement les mêmes versions, puisque `vendor/` n'est pas dans le dépôt.
+>
+> `composer install` installe les versions écrites dans `composer.lock`, sans le modifier. `composer update` cherche les versions les plus récentes permises par `composer.json`, les installe et modifie `composer.lock`. On utilise `install` après avoir récupéré le projet, et `update` seulement quand on veut mettre à jour les bibliothèques.
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
