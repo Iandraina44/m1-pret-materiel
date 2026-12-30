@@ -38,8 +38,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 29/12, 20:46 - 21:01 | 1 | Copié `seance-04/` en `seance-05/`, installé Flight 3.19.6 avec Composer et ignoré `vendor/` ; ajouté la section `autoload` (PSR-4) dans `composer.json` et lancé `composer dump-autoload` ; remplacé `app/autoload.php` par `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php` ; les 10 tests passent | Chemin de `vendor/autoload.php` faux dans `init.php` : ce fichier est à la racine de `seance-05/`, pas dans un sous-dossier | `__DIR__ . '/vendor/autoload.php'`, sans `..` |
-| | 2 | | | |
-| | 3 | | | |
+| 29/12, 21:07 - 22:03 (parties 2 et 3) | 2 | Réécrit `config/routes.php` avec `Flight::route()` (7 routes, contrainte `@id:[0-9]+`) ; adapté les 3 contrôleurs : ils n'héritent plus de `Controller` et lisent la requête avec `Flight::request()` ; `Flight::redirect()` et `Flight::json()` remplacent `rediriger()` et `json()` ; supprimé `Controller`, `Request` et `Router` de `app/Core/` | Les contrôleurs héritaient encore de `Controller`, qui attend un `Request`, alors que Flight donne son propre objet `Engine` : erreur 500 sur toutes les pages ; sans cette classe, savoir quelles fonctions il fallait réécrire | Enlevé `extends Controller` ; `vue()` et `erreur()` deviennent des fonctions dans `app/helpers.php`, car elles contiennent nos choix d'affichage ; `rediriger()` et `json()` ne sont pas réécrites, Flight les fournit déjà |
+| (même créneau partie 2 et 3 entrecoupe) | 3 | Indiqué le dossier des vues à Flight avec `flight.views.path` ; ajouté `afficher()` dans `app/helpers.php` (rend la vue dans `contenu`, puis `layout.php`) et `erreur()` (code HTTP, page d'erreur, arrêt) ; remplacé la page 404 de Flight par la nôtre avec `Flight::map('notFound', ...)` ; vérifié les routes (section 3) | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -54,7 +54,13 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : c'est Flight qui crée l'objet. Dans `config/routes.php`, on donne seulement le nom de la classe et celui de la méthode : `[EquipementController::class, 'detail']`. Quand la route correspond, Flight fait `new $class(...)` puis appelle la méthode (`vendor/flightphp/core/flight/core/Dispatcher.php`, lignes 341 et 344). Notre code ne contient aucun `new EquipementController`.
+>
+> Avec `detail(int $id)`, `GET /equipements/2` répond 500 avec ce message :
+>
+> `App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in ...\vendor\flightphp\core\flight\core\Dispatcher.php on line 344`
+>
+> L'identifiant vient de l'adresse, donc c'est du texte : `"2"` et pas `2`. D'habitude, PHP convertit `"2"` en entier tout seul. Mais `Dispatcher.php` commence par `declare(strict_types=1)`, et c'est le fichier qui fait l'appel qui décide : la conversion est donc interdite. La contrainte `[0-9]+` n'y change rien, elle vérifie les caractères mais ne change pas le type. Solution : déclarer `string $id`, puis convertir avec `$id = (int) $id;` dans la méthode.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -70,14 +76,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200, la page d'accueil avec le nombre d'équipements par état | Oui |
+| `GET /equipements/2` | 200, la page de détail de l'ordinateur portable | Oui |
+| `GET /equipements/abc` | 404, « Page introuvable. » : la contrainte `[0-9]+` refuse `abc`, aucune route ne correspond | Oui |
+| `GET /equipements/999` | 404, « Équipement introuvable. » : la route correspond, c'est le contrôleur qui répond 404 | Oui |
+| `POST /prets/nouveau` avec des données invalides | 200, le formulaire est réaffiché avec les messages d'erreur, rien n'est enregistré | Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers `/equipements/3`, puis « Prêt enregistré. » | Oui, mais le code était 302 en séance 4 |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405, texte brut de Flight : `Method Not Allowed. Allowed Methods are: POST, OPTIONS` | Oui pour le code, mais ce n'est pas notre page d'erreur |
+| `php tests/modeles.php` | 10 vérifications réussies sur 10, code de sortie 0 | Oui |
 
 ---
 
