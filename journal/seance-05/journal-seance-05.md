@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** | ETU002453 |
 | **Nom et prénom** | RABARISOA RANAIVO Iandraina ARivonjy |
-| **Date** | |
-| **Durée réelle** | |
+| **Date** | 29/12/2026 et 30/12/2026 |
+| **Durée réelle** | Environ 1 h 45, sans les pauses |
 | **Dépôt public** | https://github.com/Iandraina44/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `6eda26d` |
 | **Système et version de Composer et PHP** | Windows 11 Pro, Composer 2.11.4, PHP 8.3.13 |
 
 ---
@@ -236,4 +236,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-05/` du dépôt public
 - [x] Captures dans `journal/seance-05/captures/`
 - [x] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] Tag `seance-05` créé et poussé
