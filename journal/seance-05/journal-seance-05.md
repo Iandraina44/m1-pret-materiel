@@ -42,7 +42,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | (même créneau partie 2 et 3 entrecoupe) | 3 | Indiqué le dossier des vues à Flight avec `flight.views.path` ; ajouté `afficher()` dans `app/helpers.php` (rend la vue dans `contenu`, puis `layout.php`) et `erreur()` (code HTTP, page d'erreur, arrêt) ; remplacé la page 404 de Flight par la nôtre avec `Flight::map('notFound', ...)` ; vérifié les routes (section 3) | | |
 | | 4 | Rempli le tableau de comparaison entre le code de la séance 4 et Flight (8 fonctions, environ 60 lignes supprimées) et la conclusion | | |
 | | 5 | Lu `Route.php`, `Router.php` et `Engine.php` de Flight pour trouver l'expression régulière des routes, le choix du code 405 et le code de redirection ; comparé avec `curl -i` les réponses des séances 4 et 5 | | |
-| | 6 | | | |
+| | 6 | Défi A : ajouté la route `GET /api/equipements/@id:[0-9]+` et la méthode `apiDetail()` dans `EquipementController`, avec une erreur 404 en JSON ; `GET /api/equipements` existait déjà depuis la séance 4 | | |
 
 ### Questions posées par le TP
 
@@ -164,10 +164,14 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A, API JSON
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+  1. `/api/equipements` vient du défi de la séance 4 : `Flight::json()` remplace notre méthode `json()`.
+  2. Pour un seul équipement, `apiDetail()` réutilise `Equipement::trouver()` : pas de nouvelle requête SQL, et le modèle n'a pas changé.
+  3. Pour un identifiant inconnu, on n'utilise pas `erreur()`, qui affiche une page HTML : `Flight::json([...], 404)` renvoie le code 404 et un message JSON. Il est suivi de `return`, car `Flight::json()` n'arrête pas la méthode.
+  4. Les prêts ne sont pas dans la réponse : l'e-mail des emprunteurs serait visible par tout le monde.
+- **Résultat** (captures dans `journal/seance-05/captures/`) : `/api/equipements` renvoie les 4 équipements (200) et `?q=cam` seulement la caméra ; `/api/equipements/2` renvoie l'ordinateur portable (200) ; `/api/equipements/999` renvoie `{"erreur":"\u00c9quipement introuvable."}` (404) ; en `POST`, code 405.
+- **Limites constatées** : `/api/equipements/abc` donne 404, mais en page HTML, car aucune route ne correspond ; le 405 est un texte brut et pas du JSON ; le détail est rangé dans une clé `equipement`, alors que la liste n'en a pas ; l'API permet seulement de lire, et tout le monde peut y accéder.
 
 ---
 
