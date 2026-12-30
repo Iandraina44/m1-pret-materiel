@@ -130,23 +130,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Parties 2 et 3, niveaux 1 et 2 (`EquipementController`)
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** :  « Mon projet est en erreur 500 même après les changements. Est-ce que `detail()` devrait marcher ? »
+- **Réponse retenue (résumé)** : non, pas encore. Les contrôleurs héritent toujours de `Controller`, qui attend un `Request`, alors que Flight donne son propre objet `Engine` : PHP s'arrête avant d'entrer dans `detail()`. Les parties 2 et 3 sont entrecoupées : la partie 2 demande des contrôleurs sans héritage, mais `afficher()` et `erreur()`, dont ils ont besoin, sont décrites dans la partie 3. Les pages des équipements marchent donc une fois ces fonctions écrites et les contrôleurs changés, et les pages de prêt à la fin de la partie 3.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : après les changements, `/`, `/equipements` et `/equipements/2` répondent 200 ; à la fin de la partie 3, un prêt et un retour marchent aussi (303).
 - **Apprentissage (une phrase, avec vos mots)** :
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
