@@ -40,8 +40,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 29/12, 20:46 - 21:01 | 1 | Copié `seance-04/` en `seance-05/`, installé Flight 3.19.6 avec Composer et ignoré `vendor/` ; ajouté la section `autoload` (PSR-4) dans `composer.json` et lancé `composer dump-autoload` ; remplacé `app/autoload.php` par `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php` ; les 10 tests passent | Chemin de `vendor/autoload.php` faux dans `init.php` : ce fichier est à la racine de `seance-05/`, pas dans un sous-dossier | `__DIR__ . '/vendor/autoload.php'`, sans `..` |
 | 29/12, 21:07 - 22:03 (parties 2 et 3) | 2 | Réécrit `config/routes.php` avec `Flight::route()` (7 routes, contrainte `@id:[0-9]+`) ; adapté les 3 contrôleurs : ils n'héritent plus de `Controller` et lisent la requête avec `Flight::request()` ; `Flight::redirect()` et `Flight::json()` remplacent `rediriger()` et `json()` ; supprimé `Controller`, `Request` et `Router` de `app/Core/` | Les contrôleurs héritaient encore de `Controller`, qui attend un `Request`, alors que Flight donne son propre objet `Engine` : erreur 500 sur toutes les pages ; sans cette classe, savoir quelles fonctions il fallait réécrire | Enlevé `extends Controller` ; `vue()` et `erreur()` deviennent des fonctions dans `app/helpers.php`, car elles contiennent nos choix d'affichage ; `rediriger()` et `json()` ne sont pas réécrites, Flight les fournit déjà |
 | (même créneau partie 2 et 3 entrecoupe) | 3 | Indiqué le dossier des vues à Flight avec `flight.views.path` ; ajouté `afficher()` dans `app/helpers.php` (rend la vue dans `contenu`, puis `layout.php`) et `erreur()` (code HTTP, page d'erreur, arrêt) ; remplacé la page 404 de Flight par la nôtre avec `Flight::map('notFound', ...)` ; vérifié les routes (section 3) | | |
-| | 4 | | | |
-| | 5 | | | |
+| | 4 | Rempli le tableau de comparaison entre le code de la séance 4 et Flight (8 fonctions, environ 60 lignes supprimées) et la conclusion | | |
+| | 5 | Lu `Route.php`, `Router.php` et `Engine.php` de Flight pour trouver l'expression régulière des routes, le choix du code 405 et le code de redirection ; comparé avec `curl -i` les réponses des séances 4 et 5 | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -90,7 +90,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : quatre différences observées :
+>
+> - **405** : même code, mais la séance 4 affichait notre page d'erreur, alors que Flight envoie un texte brut en anglais. Flight ajoute l'en-tête `Allow: POST, OPTIONS`, que notre routeur n'envoyait pas ;
+> - **redirection** : 303 avec Flight, 302 en séance 4 ;
+> - **majuscules** : `/EQUIPEMENTS` donne 404 en séance 4, mais 200 avec Flight, qui ignore les majuscules par défaut (`flight.case_sensitive` vaut `false`, `Engine.php` ligne 200) ;
+> - **identifiants** : notre routeur les convertissait en entiers, Flight les transmet en texte.
+>
+> La documentation explique comment utiliser la bibliothèque. Le code source montre ce qu'elle fait vraiment dans la version installée : les valeurs par défaut, les cas particuliers et la cause exacte d'une erreur. Par exemple, `declare(strict_types=1)` dans `Dispatcher.php` explique l'erreur de `int $id`. La documentation reste plus rapide pour commencer ; le code sert quand un comportement surprend.
 
 ---
 
@@ -111,9 +118,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : `vendor/flightphp/core/flight/net/Route.php`, ligne 156, dans `matchUrl()`. `@id:[0-9]+` devient `(?P<id>[0-9]+)` : le même groupe que notre `(\d+)`, mais avec un nom. Ligne 167, Flight ajoute `#^` au début et `$#i` à la fin, puis appelle `preg_match`.
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405, avec l'en-tête `Allow: POST, OPTIONS`. `net/Router.php`, lignes 283 à 291, garde la route dont l'adresse correspond mais pas la méthode. `Engine.php`, lignes 698 à 705, choisit alors entre `methodNotFound()` (405) et `notFound()` (404). La réponse est envoyée par `_methodNotFound()`, lignes 912 à 921.
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 (`Engine.php`, ligne 928 : `_redirect(string $url, int $code = 303)`), contre 302 en séance 4, le code que PHP met par défaut avec `header('Location: ...')`. Le 303 demande clairement au navigateur de charger la page suivante en GET.
 
 ---
 
