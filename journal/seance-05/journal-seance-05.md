@@ -62,9 +62,31 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 >
 > L'identifiant vient de l'adresse, donc c'est du texte : `"2"` et pas `2`. D'habitude, PHP convertit `"2"` en entier tout seul. Mais `Dispatcher.php` commence par `declare(strict_types=1)`, et c'est le fichier qui fait l'appel qui décide : la conversion est donc interdite. La contrainte `[0-9]+` n'y change rien, elle vérifie les caractères mais ne change pas le type. Solution : déclarer `string $id`, puis convertir avec `$id = (int) $id;` dans la méthode.
 
+**Partie 4 : tableau de comparaison**
+
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `Request::methode()` et `Request::chemin()`, avec `$_SERVER` | Flight les lit lui-même ; `Flight::request()->url` pour la page active | environ 10 |
+| Correspondance des routes | `Router::repartir()` : boucle sur les routes et `preg_match`, avec des expressions régulières complètes (`#^/equipements/(\d+)$#`) | `Flight::route('GET /equipements/@id:[0-9]+', ...)` ; Flight cherche la route et crée le contrôleur | environ 15 |
+| Paramètres d'URL | Récupérés par `preg_match`, puis convertis en entiers par le routeur avec `array_map('intval', ...)` | Nommés dans la route (`@id`) et transmis en texte ; le contrôleur convertit lui-même avec `(int) $id` | environ 2 |
+| Lecture de GET et POST | `Request::get()` et `Request::post()`, avec `$_GET` et `$_POST` | `Flight::request()->query` et `Flight::request()->data` ; `trim()` et `?? ''` restent à écrire dans le contrôleur | environ 9 |
+| Rendu des vues | `Controller::vue()` : `extract`, `ob_start`, `require` de la vue puis de `layout.php` | `Flight::render()`, appelé deux fois dans notre fonction `afficher()` | environ 2 |
+| Réponses 404 et 405 | Fin de `Router::repartir()` avec `$chemin_connu`, puis `Controller::erreur()` | 404 : `Flight::map('notFound', ...)` et notre fonction `erreur()` ; 405 : géré par Flight, avec son propre texte | environ 7 |
+| Redirection | `Controller::rediriger()` : `header('Location: ...')` puis `exit`, code 302 | `Flight::redirect()`, code 303 | environ 5 |
+| Chargement des classes | `app/autoload.php`, avec `spl_autoload_register` | `vendor/autoload.php`, généré par Composer (PSR-4) et non par Flight | environ 12 |
+
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight prend en charge ce qui est pareil dans tous les projets : lire la requête, trouver la route, créer le contrôleur, lire GET et POST, rediriger et répondre 405. Cela supprime environ 60 lignes, surtout `Router` et `Request`. Le chargement des classes vient de Composer, pas de Flight.
+>
+> Il nous reste ce qui est propre à l'application :
+>
+> - les modèles et le SQL : `Equipement`, `Pret` et `Database` n'ont pas changé ;
+> - la validation et les règles de gestion, par exemple un prêt de 14 jours maximum dans `Pret::valider()` ;
+> - les gabarits, avec `e()` pour protéger l'affichage ;
+> - la mise en page et la page d'erreur, avec `afficher()` et `erreur()`.
+>
+> Flight remplace donc le code technique, mais pas le code métier. Comme les modèles étaient déjà séparés en séance 4, on a pu changer de routeur sans y toucher.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
