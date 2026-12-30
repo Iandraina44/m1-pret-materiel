@@ -40,9 +40,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 29/12, 20:46 - 21:01 | 1 | Copié `seance-04/` en `seance-05/`, installé Flight 3.19.6 avec Composer et ignoré `vendor/` ; ajouté la section `autoload` (PSR-4) dans `composer.json` et lancé `composer dump-autoload` ; remplacé `app/autoload.php` par `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php` ; les 10 tests passent | Chemin de `vendor/autoload.php` faux dans `init.php` : ce fichier est à la racine de `seance-05/`, pas dans un sous-dossier | `__DIR__ . '/vendor/autoload.php'`, sans `..` |
 | 29/12, 21:07 - 22:03 (parties 2 et 3) | 2 | Réécrit `config/routes.php` avec `Flight::route()` (7 routes, contrainte `@id:[0-9]+`) ; adapté les 3 contrôleurs : ils n'héritent plus de `Controller` et lisent la requête avec `Flight::request()` ; `Flight::redirect()` et `Flight::json()` remplacent `rediriger()` et `json()` ; supprimé `Controller`, `Request` et `Router` de `app/Core/` | Les contrôleurs héritaient encore de `Controller`, qui attend un `Request`, alors que Flight donne son propre objet `Engine` : erreur 500 sur toutes les pages ; sans cette classe, savoir quelles fonctions il fallait réécrire | Enlevé `extends Controller` ; `vue()` et `erreur()` deviennent des fonctions dans `app/helpers.php`, car elles contiennent nos choix d'affichage ; `rediriger()` et `json()` ne sont pas réécrites, Flight les fournit déjà |
 | (même créneau partie 2 et 3 entrecoupe) | 3 | Indiqué le dossier des vues à Flight avec `flight.views.path` ; ajouté `afficher()` dans `app/helpers.php` (rend la vue dans `contenu`, puis `layout.php`) et `erreur()` (code HTTP, page d'erreur, arrêt) ; remplacé la page 404 de Flight par la nôtre avec `Flight::map('notFound', ...)` ; vérifié les routes (section 3) | | |
-| | 4 | Rempli le tableau de comparaison entre le code de la séance 4 et Flight (8 fonctions, environ 60 lignes supprimées) et la conclusion | | |
-| | 5 | Lu `Route.php`, `Router.php` et `Engine.php` de Flight pour trouver l'expression régulière des routes, le choix du code 405 et le code de redirection ; comparé avec `curl -i` les réponses des séances 4 et 5 | | |
-| | 6 | Défi A : ajouté la route `GET /api/equipements/@id:[0-9]+` et la méthode `apiDetail()` dans `EquipementController`, avec une erreur 404 en JSON ; `GET /api/equipements` existait déjà depuis la séance 4 | | |
+| 30/12, 10:20 - 10:40 | 4 | Rempli le tableau de comparaison entre le code de la séance 4 et Flight (8 fonctions, environ 60 lignes supprimées) et la conclusion | | |
+| 30/12,  puis 13:00 - 13:23 | 5 | Lu `Route.php`, `Router.php` et `Engine.php` de Flight pour trouver l'expression régulière des routes, le choix du code 405 et le code de redirection ; comparé avec `curl -i` les réponses des séances 4 et 5 | | |
+| 30/12, 13:23 - 13:30 | 6 | Défi A : ajouté la route `GET /api/equipements/@id:[0-9]+` et la méthode `apiDetail()` dans `EquipementController`, avec une erreur 404 en JSON ; `GET /api/equipements` existait déjà depuis la séance 4 | | |
 
 ### Questions posées par le TP
 
@@ -149,7 +149,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `require(.../../vendor/autoload.php): Failed to open stream: No such file or directory` (`init.php`, ligne 3) | Le chemin remontait d'un dossier avec `..`, alors que `init.php` est déjà à la racine de `seance-05/` | `require __DIR__ . '/vendor/autoload.php';` | Partir du dossier du fichier (`__DIR__`) avant d'écrire `..`, et lancer le script après chaque changement de chemin |
+| `App\Core\Controller::__construct(): Argument #1 ($requete) must be of type App\Core\Request, flight\Engine given, called in ...\vendor\flightphp\core\flight\core\Dispatcher.php on line 341` | Flight crée lui-même le contrôleur et lui donne son objet `Engine`, alors que notre classe `Controller` attendait un `Request` | Enlevé `extends Controller` : les contrôleurs n'ont plus de constructeur et appellent `afficher()` et `erreur()` | Vérifier ce que le framework donne au constructeur avant de garder une classe de base |
+| `App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in ...\vendor\flightphp\core\flight\core\Dispatcher.php on line 344` | Flight transmet les paramètres d'URL en texte, et `declare(strict_types=1)` dans `Dispatcher.php` interdit la conversion automatique | `detail(string $id)`, puis `$id = (int) $id;` | Déclarer les paramètres d'URL en `string` et les convertir dans la méthode |
 
 ---
 
@@ -162,6 +164,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
   3. Pour un identifiant inconnu, on n'utilise pas `erreur()`, qui affiche une page HTML : `Flight::json([...], 404)` renvoie le code 404 et un message JSON. Il est suivi de `return`, car `Flight::json()` n'arrête pas la méthode.
   4. Les prêts ne sont pas dans la réponse : l'e-mail des emprunteurs serait visible par tout le monde.
 - **Résultat** (captures dans `journal/seance-05/captures/`) : `/api/equipements` renvoie les 4 équipements (200) et `?q=cam` seulement la caméra ; `/api/equipements/2` renvoie l'ordinateur portable (200) ; `/api/equipements/999` renvoie `{"erreur":"\u00c9quipement introuvable."}` (404) ; en `POST`, code 405.
+
+  ![Réponse JSON de /api/equipements/2](captures/api-detail.png)
+
+  ![Erreur 404 en JSON de /api/equipements/999](captures/api-404.png)
+
 - **Limites constatées** : `/api/equipements/abc` donne 404, mais en page HTML, car aucune route ne correspond ; le 405 est un texte brut et pas du JSON ; le détail est rangé dans une clé `equipement`, alors que la liste n'en a pas ; l'API permet seulement de lire, et tout le monde peut y accéder.
 
 ---
@@ -170,60 +177,63 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer installe les bibliothèques et leurs dépendances avec une seule commande (composer require flightphp/core), et note les versions utilisées. Il génère aussi `vendor/autoload.php`, qui charge les classes de Flight et les nôtres (PSR-4) : il a remplacé notre `app/autoload.php`.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> `composer.lock` est un petit fichier qui contient les versions exactes : avec lui, tout le monde installe la même chose. `vendor/` contient le code des bibliothèques : il est volumineux, on ne le modifie pas, et `composer install` le recrée à partir de `composer.lock`.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Dans `config/routes.php`, on donne à `Flight::route()` la méthode HTTP, l'adresse, la classe et le nom de la méthode : `Flight::route('GET /equipements/@id:[0-9]+', [EquipementController::class, 'detail'])`.
+>
+> Flight transforme l'adresse en expression régulière et la compare à la requête. Si elle correspond, il crée lui-même le contrôleur, puis appelle `detail()` avec la valeur de `@id`, en texte.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Après l'enregistrement d'un prêt, Flight redirige avec le code 303, alors que notre routeur utilisait 302. Autre différence : `/EQUIPEMENTS` donnait 404 en séance 4, mais 200 avec Flight, qui ignore les majuscules par défaut.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> - Les modèles, avec le SQL et les règles de gestion : par exemple, `Pret::valider()` limite un prêt à 14 jours.
+> - Les gabarits HTML, avec `e()` pour protéger chaque valeur affichée.
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> - **Pour l'utiliser** : le code technique est déjà écrit. Nous avons supprimé environ 60 lignes, surtout `Router` et `Request`.
+> - **Pour s'en passer** : on dépend d'un code qu'on n'a pas écrit et dont il faut apprendre les règles. Par exemple, `detail(int $id)` donnait une erreur 500, et il a fallu lire le code de Flight pour comprendre pourquoi. Pour une très petite application, PHP seul peut suffire.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : ce que Flight fournit et ce qui reste à écrire. `Flight::redirect()` et `Flight::json()` existent déjà, alors que `afficher()` et `erreur()` restent dans `app/helpers.php`, car elles contiennent nos choix d'affichage.
+- **Une notion encore floue** : la différence entre les codes de redirection 302 et 303.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : environ 20 %. 
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1. 
-  2. 
-  3. 
+  1. Docker Desktop est installé sous Windows 11 Pro (avec WSL 2) : `docker --version` affiche `Docker version 27.3.1, build ce12230`.
+  2.  Une fois démarré, `docker run hello-world` télécharge l'image et affiche `Hello from Docker! This message shows that your installation appears to be working correctly.`
 - **Question à poser en début de séance 6** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | x | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | x | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | x | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | x | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
 - [ ] Tag `seance-05` créé et poussé
